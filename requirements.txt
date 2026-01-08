@@ -1,5 +1,5 @@
-flwr
-torch
+flwr[simulation]==1.7.0
+tensorflow
 numpy
 pandas
 scikit-learn

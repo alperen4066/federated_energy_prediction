@@ -1,6 +1,6 @@
-import flwr as fl
 import numpy as np
-from .model import build_model
+import flwr as fl
+from src.model import build_model
 
 class EnergyClient(fl.client.NumPyClient):
     def __init__(self, cid: int, data: dict, local_epochs: int):
@@ -18,9 +18,8 @@ class EnergyClient(fl.client.NumPyClient):
             self.data["X_train"], self.data["y_train"],
             epochs=self.local_epochs,
             batch_size=64,
-            verbose=0
+            verbose=0,
         )
-        # return updated weights + num examples
         return self.model.get_weights(), len(self.data["X_train"]), {}
 
     def evaluate(self, parameters, config):

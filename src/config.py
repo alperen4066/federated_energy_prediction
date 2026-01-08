@@ -11,8 +11,8 @@ class Config:
     time_col: str = "Time"
 
     # Resampling to make the problem lighter than 8-second raw (good for laptop)
-    resample_rule: str = "1min"  # "1min" or "15min"
-    sequence_len: int = 60       # 60 minutes history -> predict next step
+    resample_rule: str = "15min"  # "1min" or "15min"
+    sequence_len: int = 96       # 60 minutes history -> predict next step
     horizon: int = 1             # predict next step
 
     # Splits

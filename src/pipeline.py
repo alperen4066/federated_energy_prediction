@@ -11,7 +11,7 @@ def run_all():
     cfg = Config()
     os.makedirs(cfg.out_dir, exist_ok=True)
 
-    # 1) Prepare data (REFIT)
+    # 1) Data prep (REFIT)
     federated, _ = prepare_federated_refit(
         data_dir=cfg.data_dir,
         house_ids=cfg.house_ids,
@@ -24,8 +24,7 @@ def run_all():
         test_frac=cfg.test_frac,
     )
 
-    # Debug: save shapes per client
-    shapes = {hid: {k: list(v.shape) for k, v in d.items()} for hid, d in federated.items()}
+    shapes = {str(hid): {k: list(v.shape) for k, v in d.items()} for hid, d in federated.items()}
     with open(os.path.join(cfg.out_dir, "data_shapes.json"), "w") as f:
         json.dump(shapes, f, indent=2)
 
@@ -38,7 +37,7 @@ def run_all():
         batch_size=cfg.batch_size,
     )
 
-    # 3) Federated training (Flower FedAvg)
+    # 3) Federated simulation (Flower FedAvg) [file:1]
     run_federated(
         federated,
         out_dir=cfg.out_dir,
@@ -46,7 +45,7 @@ def run_all():
         local_epochs=cfg.local_epochs,
     )
 
-    # 4) Plots
+    # 4) Plots for report/dashboard [file:1]
     plot_centralized_history(cfg.out_dir)
     plot_fl_curve(cfg.out_dir)
 
