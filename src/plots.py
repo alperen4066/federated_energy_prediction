@@ -36,9 +36,27 @@ def plot_centralized_history(out_dir: str):
     plt.savefig(os.path.join(out_dir, "centralized_loss.png"), dpi=200)
     plt.close()
 
-def write_comparison(out_dir: str):
-    c = json.load(open(os.path.join(out_dir, "centralized_metrics.json")))
-    # FL test evaluation is optional; many students compare centralized test vs FL validation/heldout
-    # For a clean comparison, extend later to evaluate final global model on a pooled test set.
-    with open(os.path.join(out_dir, "comparison_note.txt"), "w") as f:
-        f.write(f"Centralized test metrics: {c}\n")
+def plot_final_comparison(out_dir: str):
+    c_path = os.path.join(out_dir, "centralized_metrics.json")
+    f_path = os.path.join(out_dir, "federated_metrics.json")
+    if not (os.path.exists(c_path) and os.path.exists(f_path)):
+        return
+
+    c = json.load(open(c_path))
+    f = json.load(open(f_path))
+
+    labels = ["MAE", "RMSE", "R2"]
+    c_vals = [c["MAE"], c["RMSE"], c["R2"]]
+    f_vals = [f["MAE"], f["RMSE"], f["R2"]]
+
+    x = range(len(labels))
+    plt.figure(figsize=(7,4))
+    plt.bar([i-0.2 for i in x], c_vals, width=0.4, label="Centralized")
+    plt.bar([i+0.2 for i in x], f_vals, width=0.4, label="Federated")
+    plt.xticks(list(x), labels)
+    plt.title("Final metrics (pooled test)")
+    plt.grid(True, axis="y", alpha=0.3)
+    plt.legend()
+    plt.tight_layout()
+    plt.savefig(os.path.join(out_dir, "final_comparison.png"), dpi=200)
+    plt.close()

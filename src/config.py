@@ -5,25 +5,23 @@ class Config:
     data_dir: str = "data"
     out_dir: str = "outputs"
 
-    # Data
-    house_ids: tuple = (1, 2, 3, 4, 5)     # pick 3–10 houses as required [file:1]
+    # clients
+    house_ids: tuple = (1, 2, 3, 4, 5)  # later test (1,2,3) and (1..10) [file:1]
     target_col: str = "Aggregate"
     time_col: str = "Time"
 
-    # Resampling to make the problem lighter than 8-second raw (good for laptop)
-    resample_rule: str = "15min"  # "1min" or "15min"
-    sequence_len: int = 96       # 60 minutes history -> predict next step
-    horizon: int = 1             # predict next step
+    # better speed + stable learning
+    resample_rule: str = "15min"
+    sequence_len: int = 96       # 24 hours history at 15-min resolution
+    horizon: int = 1
 
-    # Splits
     train_frac: float = 0.70
     val_frac: float = 0.15
-    test_frac: float = 0.15
 
-    # Centralized training
-    epochs: int = 20
-    batch_size: int = 64
+    # training
+    epochs: int = 50
+    batch_size: int = 128
 
-    # Federated
-    num_rounds: int = 20
+    # federated
+    num_rounds: int = 30
     local_epochs: int = 1

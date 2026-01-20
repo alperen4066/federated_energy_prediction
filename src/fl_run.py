@@ -1,5 +1,5 @@
-import os
-import json
+import os, json
+import numpy as np
 import flwr as fl
 
 from src.fl_client import EnergyClient
@@ -12,7 +12,6 @@ def run_federated(federated: dict, out_dir: str, num_rounds: int, local_epochs: 
     num_clients = len(house_ids)
 
     def client_fn(cid: str):
-        # Flower expects a Client; convert from NumPyClient to Client [web:95]
         idx = int(cid)
         hid = house_ids[idx]
         return EnergyClient(cid=hid, data=federated[hid], local_epochs=local_epochs).to_client()
@@ -31,9 +30,16 @@ def run_federated(federated: dict, out_dir: str, num_rounds: int, local_epochs: 
         num_clients=num_clients,
         config=fl.server.ServerConfig(num_rounds=num_rounds),
         strategy=strategy,
+        client_resources={"num_cpus": 6, "num_gpus": 0.0},
     )
 
+    # Save Flower history
     with open(os.path.join(out_dir, "fl_history.json"), "w") as f:
         json.dump(hist.metrics_distributed, f, indent=2, default=str)
+
+    # Save final global weights to NPZ
+    if strategy.last_parameters is not None:
+        nds = fl.common.parameters_to_ndarrays(strategy.last_parameters)
+        np.savez(os.path.join(out_dir, "fl_final_weights.npz"), *nds)
 
     return strategy

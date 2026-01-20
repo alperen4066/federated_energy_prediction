@@ -1,4 +1,3 @@
-import numpy as np
 import flwr as fl
 from src.model import build_model
 
@@ -7,7 +6,7 @@ class EnergyClient(fl.client.NumPyClient):
         self.cid = cid
         self.data = data
         self.local_epochs = local_epochs
-        self.model = build_model(seq_len=data["X_train"].shape[1])
+        self.model = build_model(seq_len=data["X_train"].shape[1], n_features=data["X_train"].shape[2])
 
     def get_parameters(self, config):
         return self.model.get_weights()
@@ -17,7 +16,7 @@ class EnergyClient(fl.client.NumPyClient):
         self.model.fit(
             self.data["X_train"], self.data["y_train"],
             epochs=self.local_epochs,
-            batch_size=64,
+            batch_size=128,
             verbose=0,
         )
         return self.model.get_weights(), len(self.data["X_train"]), {}
