@@ -5,17 +5,17 @@ from tensorflow import keras
 from src.model import build_model
 from src.evaluate import regression_metrics
 
-def train_centralized(centralized, out_dir: str, epochs=50, batch_size=128):
+def train_centralized(centralized, out_dir: str, seq_len: int, n_features: int, out_steps: int, epochs=60, batch_size=128):
     os.makedirs(out_dir, exist_ok=True)
 
     Xtr, ytr = centralized["X_train"], centralized["y_train"]
     Xva, yva = centralized["X_val"], centralized["y_val"]
     Xte, yte = centralized["X_test"], centralized["y_test"]
 
-    model = build_model(seq_len=Xtr.shape[1], n_features=Xtr.shape[2])
+    model = build_model(seq_len=seq_len, n_features=n_features, out_steps=out_steps)
 
     callbacks = [
-        keras.callbacks.EarlyStopping(monitor="val_loss", patience=5, restore_best_weights=True),
+        keras.callbacks.EarlyStopping(monitor="val_loss", patience=6, restore_best_weights=True),
         keras.callbacks.ReduceLROnPlateau(monitor="val_loss", factor=0.5, patience=2, min_lr=1e-5),
     ]
 
@@ -28,8 +28,10 @@ def train_centralized(centralized, out_dir: str, epochs=50, batch_size=128):
         callbacks=callbacks,
     )
 
-    pred = model.predict(Xte, verbose=0).reshape(-1)
-    metrics = regression_metrics(yte, pred)
+    pred = model.predict(Xte, verbose=0)  # (N,out_steps,1)
+
+    # Evaluate across all steps by flattening
+    metrics = regression_metrics(yte.reshape(-1), pred.reshape(-1))
 
     model.save(os.path.join(out_dir, "centralized_model.keras"))
     with open(os.path.join(out_dir, "centralized_metrics.json"), "w") as f:

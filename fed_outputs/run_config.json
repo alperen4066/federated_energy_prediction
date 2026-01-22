@@ -1,0 +1,21 @@
+{
+  "SEQ_LEN": 96,
+  "OUT_STEPS": 4,
+  "n_features": 15,
+  "RESAMPLE_RULE": "15min",
+  "HOUSE_IDS": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    11
+  ],
+  "NUM_ROUNDS": 20,
+  "LOCAL_EPOCHS": 1,
+  "BATCH_SIZE": 256,
+  "CLIENT_RESOURCES": {
+    "num_cpus": 2,
+    "num_gpus": 1.0
+  }
+}

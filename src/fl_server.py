@@ -15,8 +15,6 @@ class LoggingFedAvg(fl.server.strategy.FedAvg):
             return None
         params, metrics = aggregated
         self.last_parameters = params
-        # Save latest params each round (so you can evaluate any round)
-        fl.common.parameters_to_ndarrays(params)  # ensures params is valid
         with open(os.path.join(self.out_dir, "fl_last_round.txt"), "w") as f:
             f.write(str(server_round))
         return params, metrics

@@ -4,12 +4,9 @@ from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score
 def regression_metrics(y_true, y_pred):
     y_true = np.asarray(y_true).reshape(-1)
     y_pred = np.asarray(y_pred).reshape(-1)
-
-    mse = mean_squared_error(y_true, y_pred)  
-    rmse = float(np.sqrt(mse))
-
+    mse = mean_squared_error(y_true, y_pred)
     return {
         "MAE": float(mean_absolute_error(y_true, y_pred)),
-        "RMSE": rmse,
+        "RMSE": float(np.sqrt(mse)),
         "R2": float(r2_score(y_true, y_pred)),
     }

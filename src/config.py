@@ -5,23 +5,29 @@ class Config:
     data_dir: str = "data"
     out_dir: str = "outputs"
 
-    # clients
-    house_ids: tuple = (1, 2, 3, 4, 5)  # later test (1,2,3) and (1..10) [file:1]
-    target_col: str = "Aggregate"
-    time_col: str = "Time"
+    # Start with (1,2,3,4,5). Add 11 after it's stable.
+    house_ids: tuple = (1, 2, 3, 4, 5)
 
-    # better speed + stable learning
+    target_col: str = "Aggregate"
     resample_rule: str = "15min"
-    sequence_len: int = 96       # 24 hours history at 15-min resolution
-    horizon: int = 1
+
+    # Seq2Seq forecasting
+    sequence_len: int = 96   # 24h history (96 * 15min)
+    out_steps: int = 4       # predict next 1 hour (4 * 15min)
 
     train_frac: float = 0.70
     val_frac: float = 0.15
 
-    # training
-    epochs: int = 50
-    batch_size: int = 128
+    # Training
+    epochs: int = 60
+    batch_size: int = 256
 
-    # federated
-    num_rounds: int = 30
+    # Federated
+    num_rounds: int = 10
     local_epochs: int = 1
+
+    # Features
+    use_appliance_features: bool = True
+
+    # Ray/Flower simulation stability (increase if OOM)
+    client_num_cpus: int = 6

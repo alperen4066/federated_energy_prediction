@@ -1,21 +1,25 @@
 from tensorflow import keras
 from tensorflow.keras import layers
 
-def build_model(seq_len: int, n_features: int = 1):
+def build_model(seq_len: int, n_features: int, out_steps: int):
     """
-    Input shape: (seq_len, n_features)
-    n_features=1 -> only Aggregate history
-    n_features=3 -> Aggregate + sin_hour + cos_hour (example)
+    Seq2Seq (Encoder-Decoder) GRU
+    Input:  (batch, seq_len, n_features)
+    Output: (batch, out_steps, 1)
     """
-    inp = keras.Input(shape=(seq_len, n_features))
-    x = layers.GRU(64, return_sequences=True)(inp)
-    x = layers.Dropout(0.2)(x)
-    x = layers.GRU(32)(x)
-    x = layers.Dense(32, activation="relu")(x)
-    x = layers.Dropout(0.2)(x)
-    out = layers.Dense(1, activation="linear")(x)
+    encoder_in = keras.Input(shape=(seq_len, n_features), name="encoder_in")
 
-    model = keras.Model(inp, out)
+    # Encoder
+    _, enc_state = layers.GRU(128, return_state=True, name="enc_gru")(encoder_in)
+
+    # Decoder input is repeated context vector
+    x = layers.RepeatVector(out_steps, name="repeat")(enc_state)
+    x = layers.GRU(128, return_sequences=True, name="dec_gru")(x, initial_state=enc_state)
+    x = layers.Dropout(0.2)(x)
+
+    out = layers.TimeDistributed(layers.Dense(1, activation="linear"), name="y")(x)
+
+    model = keras.Model(encoder_in, out)
     model.compile(
         optimizer=keras.optimizers.Adam(1e-3),
         loss="mse",

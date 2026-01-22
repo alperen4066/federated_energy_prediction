@@ -2,11 +2,11 @@ import flwr as fl
 from src.model import build_model
 
 class EnergyClient(fl.client.NumPyClient):
-    def __init__(self, cid: int, data: dict, local_epochs: int):
+    def __init__(self, cid: int, data: dict, local_epochs: int, seq_len: int, n_features: int, out_steps: int):
         self.cid = cid
         self.data = data
         self.local_epochs = local_epochs
-        self.model = build_model(seq_len=data["X_train"].shape[1], n_features=data["X_train"].shape[2])
+        self.model = build_model(seq_len=seq_len, n_features=n_features, out_steps=out_steps)
 
     def get_parameters(self, config):
         return self.model.get_weights()
