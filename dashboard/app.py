@@ -1,9 +1,11 @@
 import os
+from pathlib import Path
+
 import numpy as np
 import pandas as pd
 import streamlit as st
 import tensorflow as tf
-import matplotlib.pyplot as plt
+import plotly.graph_objects as go
 
 try:
     import joblib
@@ -32,21 +34,21 @@ N_TIME_FEATS = 5
 N_MODEL_FEATS = 1 + N_TIME_FEATS + len(APPLIANCE_COLS)  # 15
 
 
-# ---------------- UI ----------------
-st.set_page_config(page_title="Energy Prediction Dashboard", layout="wide")
-st.title("Household Energy Prediction (Central vs Federated)")
+# ---------------- Page config ----------------
+st.set_page_config(page_title="Energy Forecast", page_icon="⚡", layout="wide")  # keep this near the top [web:555]
 
-st.sidebar.header("Model")
-model_choice = st.sidebar.selectbox("Select model", ["Best (auto)", "Central", "Federated"])
 
-st.sidebar.header("Input data")
-uploaded = st.sidebar.file_uploader(
-    "Upload CSV with columns: Time, Aggregate, Appliance1..Appliance9",
-    type=["csv"],
-)
+def load_css(path: str = "assets/styles.css"):
+    if os.path.exists(path):
+        with open(path, "r", encoding="utf-8") as f:
+            st.markdown(f"<style>{f.read()}</style>", unsafe_allow_html=True)
 
-st.sidebar.header("Options")
-show_debug = st.sidebar.checkbox("Show debug details", value=False)
+
+load_css()
+
+# Robust logo path (works no matter where you run `streamlit run ...`) [web:541][web:534]
+APP_DIR = Path(__file__).parent
+LOGO_PATH = APP_DIR / "assets" / "logo.png"
 
 
 # ---------------- Helpers ----------------
@@ -79,7 +81,8 @@ def load_model(choice: str):
     raise ValueError("Unknown model choice")
 
 
-def _load_scalers_for(choice: str):
+@st.cache_resource
+def load_scalers(choice: str):
     _require(joblib is not None, "joblib is required. Install: `pip install joblib`.")
 
     if choice == "Central":
@@ -103,7 +106,6 @@ def _ensure_schema_and_types(df: pd.DataFrame) -> pd.DataFrame:
     _require(len(missing) == 0, f"Missing required columns: {missing}")
 
     df = df[["Time"] + FEATURE_COLS]
-
     df["Time"] = pd.to_datetime(df["Time"], errors="coerce")
     df = df.dropna(subset=["Time"]).set_index("Time").sort_index()
 
@@ -152,20 +154,113 @@ def predict_last_window(model, agg_scaler, X, idx, df):
 
     last_i = len(X) - 1
     times_last = idx[last_i]
-
     ytrue_last = df.loc[times_last, "Aggregate"].values.astype(np.float32)
     ypred_last = yp_real[last_i].astype(np.float32)
-    ypred_last_scaled = yp_scaled[last_i].astype(np.float32)
-    return times_last, ytrue_last, ypred_last, ypred_last_scaled
+    return times_last, ytrue_last, ypred_last
 
 
-# ---------------- Main ----------------
+def make_plot(times, ytrue, ypred):
+    fig = go.Figure()
+
+    fig.add_trace(go.Scatter(
+        x=times, y=ypred, mode="lines+markers", name="Prediction",
+        line=dict(width=4, color="#06b6d4"),
+        marker=dict(size=9, color="#06b6d4"),
+        fill="tozeroy",
+        fillcolor="rgba(6,182,212,0.12)",
+        hovertemplate="Time: %{x}<br>Pred: %{y:.2f} W<extra></extra>"
+    ))
+
+    fig.add_trace(go.Scatter(
+        x=times, y=ytrue, mode="lines+markers", name="True",
+        line=dict(width=4, color="#7c3aed"),
+        marker=dict(size=9, color="#7c3aed"),
+        hovertemplate="Time: %{x}<br>True: %{y:.2f} W<extra></extra>"
+    ))
+
+    fig.update_layout(
+        height=430,
+        margin=dict(l=12, r=12, t=40, b=10),
+        title=dict(text="Next steps prediction (Watts)", x=0.01),
+        paper_bgcolor="rgba(0,0,0,0)",
+        plot_bgcolor="rgba(255,255,255,0.03)",
+        legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="right", x=1),
+        xaxis=dict(showgrid=True, gridcolor="rgba(255,255,255,0.08)", zeroline=False),
+        yaxis=dict(showgrid=True, gridcolor="rgba(255,255,255,0.08)", zeroline=False),
+        font=dict(color="rgba(255,255,255,0.90)")
+    )
+    return fig
+
+
+def kpi_card(label: str, value: str, icon: str):
+    st.markdown(
+        f"""
+        <div class="card">
+          <div class="kpi">
+            <div class="kpi-left">
+              <div class="kpi-label">{label}</div>
+              <div class="kpi-value">{value}</div>
+            </div>
+            <div class="kpi-icon">{icon}</div>
+          </div>
+        </div>
+        """,
+        unsafe_allow_html=True
+    )
+
+
+# ---------------- Sidebar ----------------
+with st.sidebar:
+    st.markdown('<div class="sb-brand">', unsafe_allow_html=True)
+
+    if LOGO_PATH.exists():
+        # Center + keep small
+        c1, c2, c3 = st.columns([1, 2, 1])
+        with c2:
+            st.markdown('<div class="sb-logo">', unsafe_allow_html=True)
+            st.image(str(LOGO_PATH), use_container_width=True)
+            st.markdown('</div>', unsafe_allow_html=True)
+    else:
+        st.caption(f"Logo missing: {LOGO_PATH}")
+
+    st.markdown('<p class="sb-title">Energy Forecast</p>', unsafe_allow_html=True)
+    st.markdown('<p class="sb-sub">Central vs Federated inference</p>', unsafe_allow_html=True)
+    st.markdown('</div>', unsafe_allow_html=True)
+
+    st.markdown("## Controls")
+    model_choice = st.selectbox("Model", ["Best (auto)", "Central", "Federated"])
+    uploaded = st.file_uploader("Upload CSV (Time, Aggregate, Appliance1..9)", type=["csv"])
+    st.markdown("---")
+    show_debug = st.toggle("Debug mode", value=False)
+    st.caption("For demos: Debug off looks cleaner.")
+
+
+# ---------------- Hero ----------------
+st.markdown(
+    """
+    <div class="hero">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:16px;">
+        <div>
+          <div class="hero-title">Energy Forecast Dashboard</div>
+          <div class="hero-sub">• Central vs Federated inference • 15-minute resampling</div>
+        </div>
+        <div class="pill"><span class="pill-dot"></span> Ready</div>
+      </div>
+    </div>
+    """,
+    unsafe_allow_html=True
+)
+st.write("")
+
+
 if uploaded is None:
-    st.info("Upload a CSV to start. Required columns: Time, Aggregate, Appliance1..Appliance9")
+    st.info("Upload a CSV to start.")
     st.stop()
 
 df_raw = pd.read_csv(uploaded)
 
+
+# ---------------- Run inference ----------------
 choices_to_try = ["Central", "Federated"] if model_choice == "Best (auto)" else [model_choice]
 results = {}
 skipped = []
@@ -173,25 +268,20 @@ skipped = []
 for choice in choices_to_try:
     try:
         model = load_model(choice)
-        agg_scaler, app_scaler = _load_scalers_for(choice)
+        agg_scaler, app_scaler = load_scalers(choice)
 
         df, X, idx = make_sequences_strict(df_raw, agg_scaler, app_scaler)
         _require(len(X) > 0, f"{choice}: Need at least {SEQLEN + OUTSTEPS} rows after resampling (got {len(df)}).")
 
-        times_last, ytrue_last, ypred_last, ypred_last_scaled = predict_last_window(
-            model=model, agg_scaler=agg_scaler, X=X, idx=idx, df=df
-        )
+        times_last, ytrue_last, ypred_last = predict_last_window(model, agg_scaler, X, idx, df)
 
-        results[choice] = {
-            "df": df,
-            "X": X,
-            "idx": idx,
-            "times_last": times_last,
-            "ytrue_last": ytrue_last,
-            "ypred_last": ypred_last,
-            "ypred_last_scaled": ypred_last_scaled,
-            "mae_model": mae(ytrue_last, ypred_last),
-        }
+        results[choice] = dict(
+            df=df, X=X,
+            times_last=times_last,
+            ytrue_last=ytrue_last,
+            ypred_last=ypred_last,
+            mae_model=mae(ytrue_last, ypred_last),
+        )
     except Exception as e:
         skipped.append(f"{choice} skipped: {e}")
 
@@ -199,53 +289,56 @@ if model_choice == "Best (auto)":
     for s in skipped:
         st.warning(s)
 
-_require(len(results) > 0, "No usable model found. Check model/scaler files in your project.")
+_require(len(results) > 0, "No usable model found. Check model/scaler files.")
 
 best = min(results.keys(), key=lambda k: results[k]["mae_model"])
 r = results[best]
 
-st.success(f"Selected model: {best} | MAE(on last horizon)={r['mae_model']:.2f}W")
-st.write("Rows after resampling:", len(r["df"]), "| Sequences:", len(r["X"]))
 
-if show_debug:
-    st.subheader("Windowing sanity check")
-    example_i = max(0, len(r["X"]) - 3)
-    t0 = example_i + SEQLEN
-    st.write(
-        {
-            "Example sequence index i": example_i,
-            "X covers": f"[{r['df'].index[example_i]} .. {r['df'].index[t0-1]}] (len={SEQLEN})",
-            "y covers": f"[{r['df'].index[t0]} .. {r['df'].index[t0+OUTSTEPS-1]}] (len={OUTSTEPS})",
-        }
-    )
+# ---------------- KPIs ----------------
+c1, c2, c3, c4 = st.columns(4)
+with c1: kpi_card("Selected model", best, "🧠")
+with c2: kpi_card("MAE (last horizon)", f"{r['mae_model']:.2f} W", "📉")
+with c3: kpi_card("Rows (resampled)", f"{len(r['df'])}", "🧾")
+with c4: kpi_card("Sequences", f"{len(r['X'])}", "🧩")
 
-st.subheader("Latest forecast")
-st.write(pd.DataFrame({
-    "Time": r["times_last"],
-    "True (W)": r["ytrue_last"],
-    "Pred (W)": r["ypred_last"],
-}))
+st.write("")
 
-fig, ax = plt.subplots(figsize=(10, 4))
-ax.plot(r["times_last"], r["ytrue_last"], marker="o", label="True (W)")
-ax.plot(r["times_last"], r["ypred_last"], marker="o", label="Pred (W)")
-ax.set_title("Next steps prediction (Watts)")
-ax.set_xlabel("Time")
-ax.set_ylabel("Aggregate (W)")
-ax.legend()
-st.pyplot(fig)
 
-if show_debug:
-    fig2, ax2 = plt.subplots(figsize=(10, 3))
-    ax2.plot(r["times_last"], r["ypred_last_scaled"], marker="o")
-    ax2.set_title("Next steps prediction (scaled)")
-    ax2.set_xlabel("Time")
-    ax2.set_ylabel("Scaled energy")
-    st.pyplot(fig2)
+# ---------------- Tabs ----------------
+tab1, tab2 = st.tabs(["Forecast", "Details"])
 
-    st.subheader("Artifacts present")
-    st.write("Central model:", os.path.exists(CENTRAL_MODEL_PATH), CENTRAL_MODEL_PATH)
-    st.write("Federated model:", os.path.exists(FED_MODEL_PATH), FED_MODEL_PATH)
-    st.write("Scaler dir:", os.path.exists(SCALER_DIR), SCALER_DIR)
-    st.write("Central scalers:", os.path.exists(CENTRAL_AGG_SCALER), os.path.exists(CENTRAL_APP_SCALER))
-    st.write("Federated scalers:", os.path.exists(FED_AGG_SCALER), os.path.exists(FED_APP_SCALER))
+with tab1:
+    left, right = st.columns([1.1, 1.9], vertical_alignment="top")
+
+    with left:
+        st.markdown('<div class="card">', unsafe_allow_html=True)
+        st.markdown("### Latest forecast")
+        table = pd.DataFrame({
+            "Time": r["times_last"],
+            "True (W)": np.round(r["ytrue_last"], 3),
+            "Pred (W)": np.round(r["ypred_last"], 3),
+            "Abs error (W)": np.round(np.abs(r["ytrue_last"] - r["ypred_last"]), 3),
+        })
+        st.dataframe(table, use_container_width=True, hide_index=True)
+        st.markdown("</div>", unsafe_allow_html=True)
+
+    with right:
+        st.markdown('<div class="card">', unsafe_allow_html=True)
+        st.plotly_chart(make_plot(r["times_last"], r["ytrue_last"], r["ypred_last"]), use_container_width=True)
+        st.markdown("</div>", unsafe_allow_html=True)
+
+with tab2:
+    st.markdown('<div class="card">', unsafe_allow_html=True)
+    st.markdown("### Debug / artifacts")
+
+    if show_debug:
+        st.write("Central model:", os.path.exists(CENTRAL_MODEL_PATH), CENTRAL_MODEL_PATH)
+        st.write("Federated model:", os.path.exists(FED_MODEL_PATH), FED_MODEL_PATH)
+        st.write("Scaler dir:", os.path.exists(SCALER_DIR), SCALER_DIR)
+        st.write("Central scalers:", os.path.exists(CENTRAL_AGG_SCALER), os.path.exists(CENTRAL_APP_SCALER))
+        st.write("Federated scalers:", os.path.exists(FED_AGG_SCALER), os.path.exists(FED_APP_SCALER))
+    else:
+        st.info("Enable 'Debug mode' in the sidebar to show artifacts.")
+
+    st.markdown("</div>", unsafe_allow_html=True)
