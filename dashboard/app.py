@@ -232,7 +232,7 @@ with st.sidebar:
     uploaded = st.file_uploader("Upload CSV (Time, Aggregate, Appliance1..9)", type=["csv"])
     st.markdown("---")
     show_debug = st.toggle("Debug mode", value=False)
-    st.caption("For demos: Debug off looks cleaner.")
+    
 
 
 # ---------------- Hero ----------------
