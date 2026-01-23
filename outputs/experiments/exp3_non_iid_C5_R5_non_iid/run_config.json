@@ -1,0 +1,15 @@
+{
+  "datadir": "data",
+  "out_dir": "outputs/experiments/exp3_non_iid_C5_R5_non_iid",
+  "num_clients": 5,
+  "num_rounds": 5,
+  "local_epochs": 1,
+  "seqlen": 96,
+  "outsteps": 4,
+  "batchsize": 256,
+  "resample_rule": "15min",
+  "trainfrac": 0.7,
+  "valfrac": 0.15,
+  "iid": 0,
+  "houseids": "1,2,3,4,5,11"
+}

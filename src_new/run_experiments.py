@@ -36,13 +36,13 @@ def run():
         {"exp": "exp1_clients", "num_clients": 10, "num_rounds": 20, "iid": False},
 
         # Experiment 2: vary rounds [file:327]
-        {"exp": "exp2_rounds", "num_clients": 5, "num_rounds": 10, "iid": False},
-        {"exp": "exp2_rounds", "num_clients": 5, "num_rounds": 20, "iid": False},
-        {"exp": "exp2_rounds", "num_clients": 5, "num_rounds": 50, "iid": False},
+        {"exp": "exp2_rounds", "num_clients": 10, "num_rounds": 5, "iid": False},
+        {"exp": "exp2_rounds", "num_clients": 10, "num_rounds": 10, "iid": False},
+        {"exp": "exp2_rounds", "num_clients": 10, "num_rounds": 20, "iid": False},
 
         # Experiment 3: IID vs non-IID [file:327]
-        {"exp": "exp3_iid", "num_clients": 5, "num_rounds": 20, "iid": True},
-        {"exp": "exp3_non_iid", "num_clients": 5, "num_rounds": 20, "iid": False},
+        {"exp": "exp3_iid", "num_clients": 5, "num_rounds": 5, "iid": True},
+        {"exp": "exp3_non_iid", "num_clients": 5, "num_rounds": 5, "iid": False},
     ]
 
     rows = []

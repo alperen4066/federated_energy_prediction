@@ -1,0 +1,12 @@
+{
+  "exp": "exp3_non_iid",
+  "num_clients": 5,
+  "num_rounds": 5,
+  "iid": false,
+  "MAE": 0.020793043076992035,
+  "RMSE": 0.039675285558128874,
+  "R2": 0.23916828632354736,
+  "train_time_sec": 1043.319452047348,
+  "run_tag": "exp3_non_iid_C5_R5_non_iid",
+  "wall_time_sec": 1043.3227713108063
+}
