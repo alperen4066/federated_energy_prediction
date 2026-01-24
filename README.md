@@ -29,7 +29,7 @@ Household energy data can reveal personal routines and is sensitive under GDPR-s
 ---
 
 ## Data & columns
-Your dataset follows this mapping (used throughout training/analysis):
+Dataset follows this mapping (used throughout training/analysis):
 
 - `Aggregate` — total household power consumption
 - `Appliance1` — Fridge
