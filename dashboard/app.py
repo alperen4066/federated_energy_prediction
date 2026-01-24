@@ -1,5 +1,6 @@
 import os
 from pathlib import Path
+from glob import glob
 
 import numpy as np
 import pandas as pd
@@ -36,15 +37,17 @@ N_MODEL_FEATS = 1 + N_TIME_FEATS + len(APPLIANCE_COLS)  # 15
 
 
 # ---------------- Experiments / dashboard assets ----------------
-# Your file is semicolon-separated (;) [file:584]
 EXPERIMENTS_CSV_PATH = "outputs/new_experiment_results.csv"
 EXPERIMENTS_CSV_SEP = ";"
 
-# Your exported PNG
 COMPARISON_PNG_PATH = "dashboard/assets/central_vs_fed_metrics.png"
-
-# Control PNG display size here
 COMPARISON_PNG_WIDTH = 1900  # px (try 700–1000)
+
+
+# ---------------- Client distribution (houses) ----------------
+CLIENT_DATA_DIR = "data"
+CLIENT_PATTERN = "CLEAN_House*.csv"   # expects data/CLEAN_House1.csv etc.
+CLIENT_VALUE_COL = "Aggregate"        # boxplot on this column
 
 
 # ---------------- Page config ----------------
@@ -263,7 +266,8 @@ def make_distribution_plot(values: np.ndarray, sample_n: int = 220, nbins: int =
         legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="right", x=1),
     )
     fig.update_xaxes(title_text="Aggregate (W)", showgrid=True, gridcolor="rgba(0,0,0,0.08)")
-    fig.update_yaxes(title_text="Density", showgrid=True, gridcolor="rgba(0,0,0,0.08)", zeroline=True, zerolinecolor="rgba(0,0,0,0.12)")
+    fig.update_yaxes(title_text="Density", showgrid=True, gridcolor="rgba(0,0,0,0.08)",
+                     zeroline=True, zerolinecolor="rgba(0,0,0,0.12)")
     return fig
 
 
@@ -289,7 +293,7 @@ def load_experiments(csv_path: str):
     if not os.path.exists(csv_path):
         return None
 
-    df = pd.read_csv(csv_path, sep=EXPERIMENTS_CSV_SEP)  # semicolon for your file [file:584]
+    df = pd.read_csv(csv_path, sep=EXPERIMENTS_CSV_SEP)
 
     for c in ["MAE", "RMSE", "R2"]:
         if c in df.columns:
@@ -309,6 +313,79 @@ def load_experiments(csv_path: str):
             df["mode"] = "Federated"
 
     return df
+
+
+# -------- Client distribution across households (SAFE + ATTRACTIVE) --------
+@st.cache_data
+def load_clients_folder(folder: str, pattern: str, value_col: str, max_rows_per_client: int = 5000):
+    files = sorted(glob(os.path.join(folder, pattern)))
+    rows = []
+    rng = np.random.default_rng(42)
+
+    for fp in files:
+        client = Path(fp).stem.replace("CLEAN_", "")
+        try:
+            d = pd.read_csv(fp, usecols=[value_col], engine="c")
+        except Exception:
+            continue
+
+        d[value_col] = pd.to_numeric(d[value_col], errors="coerce")
+        d = d.dropna(subset=[value_col])
+
+        if len(d) > max_rows_per_client:
+            idx = rng.choice(len(d), size=max_rows_per_client, replace=False)
+            d = d.iloc[idx]
+
+        d["client"] = client
+        rows.append(d[["client", value_col]])
+
+    if not rows:
+        return None
+    return pd.concat(rows, ignore_index=True)
+
+
+def make_clients_distribution_plot(df_clients: pd.DataFrame, value_col: str, use_log_y: bool, cap_percentile):
+    dfp = df_clients.copy()
+    dfp[value_col] = pd.to_numeric(dfp[value_col], errors="coerce")
+    dfp = dfp.dropna(subset=[value_col])
+
+    cap_y = None
+    if cap_percentile is not None:
+        try:
+            cap_y = float(dfp[value_col].quantile(float(cap_percentile)))
+        except Exception:
+            cap_y = None
+
+    fig = px.box(
+        dfp,
+        x="client",
+        y=value_col,
+        color="client",
+        points=False,  # IMPORTANT: avoid sending raw points to browser
+        title=f"{value_col} distribution across clients (sampled)",
+    )
+
+    fig.update_layout(
+        height=460,
+        margin=dict(l=10, r=10, t=55, b=10),
+        template="plotly_white",
+        showlegend=False,
+    )
+
+    fig.update_traces(line=dict(width=2), fillcolor="rgba(59,130,246,0.35)")
+    fig.update_xaxes(title_text="Client / Household")
+    fig.update_yaxes(title_text=f"{value_col} (W)", showgrid=True, gridcolor="rgba(0,0,0,0.08)")
+
+    if use_log_y:
+        fig.update_yaxes(type="log")
+
+    if cap_y is not None and np.isfinite(cap_y) and cap_y > 0:
+        if use_log_y:
+            fig.update_yaxes(range=[None, np.log10(cap_y)])
+        else:
+            fig.update_yaxes(range=[0, cap_y])
+
+    return fig
 
 
 # ---------------- Sidebar (clean) ----------------
@@ -341,7 +418,6 @@ st.markdown(
     unsafe_allow_html=True
 )
 st.write("")
-
 
 tab_forecast, tab_dashboard, tab_details = st.tabs(["Forecast", "Dashboard", "Details"])
 
@@ -479,11 +555,33 @@ with tab_dashboard:
 
     st.markdown("</div>", unsafe_allow_html=True)
 
+    # -------- Client data distribution across clients --------
+    st.markdown('<div class="card">', unsafe_allow_html=True)
+    st.markdown("### Client data distribution (Aggregate)")
+
+    cA, cB, cC = st.columns([1.0, 1.0, 1.2])
+    with cA:
+        max_rows = st.select_slider("Max samples per client", options=[1000, 2000, 5000, 10000, 20000], value=5000)
+    with cB:
+        use_log = st.toggle("Log scale (recommended)", value=True)
+    with cC:
+        cap = st.select_slider("Cap top outliers at percentile", options=[0.95, 0.97, 0.99, 0.995, None], value=0.99)
+
+    df_clients = load_clients_folder(CLIENT_DATA_DIR, CLIENT_PATTERN, CLIENT_VALUE_COL, max_rows_per_client=max_rows)
+    if df_clients is None:
+        st.info(f"No client files found at {CLIENT_DATA_DIR}/{CLIENT_PATTERN} or missing column '{CLIENT_VALUE_COL}'.")
+    else:
+        st.plotly_chart(
+            make_clients_distribution_plot(df_clients, CLIENT_VALUE_COL, use_log_y=use_log, cap_percentile=cap),
+            use_container_width=True
+        )
+
+    st.markdown("</div>", unsafe_allow_html=True)
+
     st.markdown('<div class="card">', unsafe_allow_html=True)
     st.markdown("### Centralized vs Federated Comparison")
 
     if os.path.exists(COMPARISON_PNG_PATH):
-        # Center the image + cap its width so it doesn't look huge
         col_l, col_c, col_r = st.columns([1, 3, 1])
         with col_c:
             st.image(COMPARISON_PNG_PATH, width=COMPARISON_PNG_WIDTH)
@@ -505,6 +603,7 @@ with tab_details:
         st.write("Federated scalers:", os.path.exists(FED_AGG_SCALER), os.path.exists(FED_APP_SCALER))
         st.write("Experiments CSV:", os.path.exists(EXPERIMENTS_CSV_PATH), EXPERIMENTS_CSV_PATH)
         st.write("Comparison PNG:", os.path.exists(COMPARISON_PNG_PATH), COMPARISON_PNG_PATH)
+        st.write("Client data dir:", os.path.exists(CLIENT_DATA_DIR), CLIENT_DATA_DIR)
     else:
         st.info("Enable 'Debug mode' in the sidebar to show artifacts.")
 
