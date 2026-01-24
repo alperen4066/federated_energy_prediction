@@ -6,6 +6,7 @@ import pandas as pd
 import streamlit as st
 import tensorflow as tf
 import plotly.graph_objects as go
+import plotly.express as px
 
 try:
     import joblib
@@ -34,8 +35,20 @@ N_TIME_FEATS = 5
 N_MODEL_FEATS = 1 + N_TIME_FEATS + len(APPLIANCE_COLS)  # 15
 
 
+# ---------------- Experiments / dashboard assets ----------------
+# Your file is semicolon-separated (;) [file:584]
+EXPERIMENTS_CSV_PATH = "outputs/new_experiment_results.csv"
+EXPERIMENTS_CSV_SEP = ";"
+
+# Your exported PNG
+COMPARISON_PNG_PATH = "dashboard/assets/central_vs_fed_metrics.png"
+
+# Control PNG display size here
+COMPARISON_PNG_WIDTH = 1900  # px (try 700–1000)
+
+
 # ---------------- Page config ----------------
-st.set_page_config(page_title="Energy Forecast", page_icon="⚡", layout="wide")  # keep this near the top [web:555]
+st.set_page_config(page_title="Energy Forecast", page_icon="⚡", layout="wide")
 
 
 def load_css(path: str = "assets/styles.css"):
@@ -46,7 +59,6 @@ def load_css(path: str = "assets/styles.css"):
 
 load_css()
 
-# Robust logo path (works no matter where you run `streamlit run ...`) [web:541][web:534]
 APP_DIR = Path(__file__).parent
 LOGO_PATH = APP_DIR / "assets" / "logo.png"
 
@@ -129,8 +141,10 @@ def make_sequences_strict(df_raw: pd.DataFrame, agg_scaler, app_scaler):
     tfeat = _time_features(df.index)
 
     feats = np.concatenate([agg_scaled, tfeat, apps_scaled], axis=1).astype(np.float32)
-    _require(feats.shape[1] == N_MODEL_FEATS,
-             f"Feature count mismatch: got {feats.shape[1]} expected {N_MODEL_FEATS}")
+    _require(
+        feats.shape[1] == N_MODEL_FEATS,
+        f"Feature count mismatch: got {feats.shape[1]} expected {N_MODEL_FEATS}",
+    )
 
     X, idx = [], []
     for t in range(0, len(df) - SEQLEN - OUTSTEPS + 1):
@@ -148,6 +162,12 @@ def mae(a, b) -> float:
     return float(np.mean(np.abs(a - b)))
 
 
+def rmse(a, b) -> float:
+    a = np.asarray(a, dtype=np.float32)
+    b = np.asarray(b, dtype=np.float32)
+    return float(np.sqrt(np.mean((a - b) ** 2)))
+
+
 def predict_last_window(model, agg_scaler, X, idx, df):
     yp_scaled = model.predict(X, verbose=0).reshape(len(X), OUTSTEPS)
     yp_real = agg_scaler.inverse_transform(yp_scaled.reshape(-1, 1)).reshape(len(X), OUTSTEPS)
@@ -159,36 +179,91 @@ def predict_last_window(model, agg_scaler, X, idx, df):
     return times_last, ytrue_last, ypred_last
 
 
-def make_plot(times, ytrue, ypred):
+def make_forecast_plot(times, ytrue, ypred):
     fig = go.Figure()
 
     fig.add_trace(go.Scatter(
+        x=times, y=ytrue, mode="lines+markers", name="True",
+        line=dict(width=3, color="#7c3aed"),
+        marker=dict(size=6, color="#7c3aed"),
+        hovertemplate="Time: %{x}<br>True: %{y:.2f} W<extra></extra>"
+    ))
+
+    fig.add_trace(go.Scatter(
         x=times, y=ypred, mode="lines+markers", name="Prediction",
-        line=dict(width=4, color="#06b6d4"),
-        marker=dict(size=9, color="#06b6d4"),
+        line=dict(width=3, color="#06b6d4"),
+        marker=dict(size=6, color="#06b6d4"),
         fill="tozeroy",
         fillcolor="rgba(6,182,212,0.12)",
         hovertemplate="Time: %{x}<br>Pred: %{y:.2f} W<extra></extra>"
     ))
 
+    fig.update_layout(
+        height=430,
+        margin=dict(l=10, r=10, t=45, b=10),
+        title=dict(text="Next steps prediction (Watts)", x=0.01),
+        legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="right", x=1),
+        template="plotly_white",
+    )
+    fig.update_xaxes(showgrid=True, gridcolor="rgba(0,0,0,0.08)")
+    fig.update_yaxes(showgrid=True, gridcolor="rgba(0,0,0,0.08)")
+    return fig
+
+
+def make_distribution_plot(values: np.ndarray, sample_n: int = 220, nbins: int = 45):
+    x = np.asarray(values, dtype=np.float32)
+    x = x[np.isfinite(x)]
+    if len(x) == 0:
+        return go.Figure()
+
+    rng = np.random.default_rng(42)
+    sample_n = int(min(sample_n, len(x)))
+    sample = rng.choice(x, size=sample_n, replace=False) if sample_n > 0 else x
+
+    hist_y, hist_edges = np.histogram(x, bins=nbins, density=True)
+    hist_x = 0.5 * (hist_edges[1:] + hist_edges[:-1])
+
+    window = 5
+    kernel = np.ones(window, dtype=np.float32) / window
+    smooth_y = np.convolve(hist_y, kernel, mode="same")
+
+    fig = go.Figure()
+
+    fig.add_trace(go.Histogram(
+        x=x,
+        nbinsx=nbins,
+        histnorm="probability density",
+        name="All data",
+        marker_color="rgba(59,130,246,0.45)",
+        marker_line_color="rgba(59,130,246,0.35)",
+        marker_line_width=1,
+        opacity=1.0,
+    ))
+
     fig.add_trace(go.Scatter(
-        x=times, y=ytrue, mode="lines+markers", name="True",
-        line=dict(width=4, color="#7c3aed"),
-        marker=dict(size=9, color="#7c3aed"),
-        hovertemplate="Time: %{x}<br>True: %{y:.2f} W<extra></extra>"
+        x=hist_x, y=smooth_y, mode="lines",
+        name="Density (smoothed)",
+        line=dict(color="rgba(30,64,175,0.95)", width=3),
+    ))
+
+    fig.add_trace(go.Scatter(
+        x=sample,
+        y=np.zeros_like(sample),
+        mode="markers",
+        name=f"Sample (n={sample_n})",
+        marker=dict(size=6, color="rgba(16,185,129,0.65)", symbol="line-ns-open"),
+        hovertemplate="Value: %{x:.2f}<extra></extra>"
     ))
 
     fig.update_layout(
-        height=430,
-        margin=dict(l=12, r=12, t=40, b=10),
-        title=dict(text="Next steps prediction (Watts)", x=0.01),
-        paper_bgcolor="rgba(0,0,0,0)",
-        plot_bgcolor="rgba(255,255,255,0.03)",
+        height=380,
+        margin=dict(l=10, r=10, t=55, b=10),
+        title=dict(text="Customer data distribution (Aggregate)", x=0.01),
+        template="plotly_white",
         legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="right", x=1),
-        xaxis=dict(showgrid=True, gridcolor="rgba(255,255,255,0.08)", zeroline=False),
-        yaxis=dict(showgrid=True, gridcolor="rgba(255,255,255,0.08)", zeroline=False),
-        font=dict(color="rgba(255,255,255,0.90)")
     )
+    fig.update_xaxes(title_text="Aggregate (W)", showgrid=True, gridcolor="rgba(0,0,0,0.08)")
+    fig.update_yaxes(title_text="Density", showgrid=True, gridcolor="rgba(0,0,0,0.08)", zeroline=True, zerolinecolor="rgba(0,0,0,0.12)")
     return fig
 
 
@@ -209,30 +284,45 @@ def kpi_card(label: str, value: str, icon: str):
     )
 
 
-# ---------------- Sidebar ----------------
+@st.cache_data
+def load_experiments(csv_path: str):
+    if not os.path.exists(csv_path):
+        return None
+
+    df = pd.read_csv(csv_path, sep=EXPERIMENTS_CSV_SEP)  # semicolon for your file [file:584]
+
+    for c in ["MAE", "RMSE", "R2"]:
+        if c in df.columns:
+            df[c] = pd.to_numeric(df[c].astype(str).str.strip(), errors="coerce")
+
+    if "iid" in df.columns:
+        df["iid"] = df["iid"].astype(str).str.strip().str.upper().map({"TRUE": True, "FALSE": False})
+
+    for c in ["num_clients", "num_rounds"]:
+        if c in df.columns:
+            df[c] = pd.to_numeric(df[c], errors="coerce")
+
+    if "mode" not in df.columns:
+        if "iid" in df.columns:
+            df["mode"] = np.where(df["iid"] == True, "Federated (IID)", "Federated (non-IID)")
+        else:
+            df["mode"] = "Federated"
+
+    return df
+
+
+# ---------------- Sidebar (clean) ----------------
 with st.sidebar:
-    st.markdown('<div class="sb-brand">', unsafe_allow_html=True)
-
     if LOGO_PATH.exists():
-        # Center + keep small
-        c1, c2, c3 = st.columns([1, 2, 1])
-        with c2:
-            st.markdown('<div class="sb-logo">', unsafe_allow_html=True)
-            st.image(str(LOGO_PATH), use_container_width=True)
-            st.markdown('</div>', unsafe_allow_html=True)
-    else:
-        st.caption(f"Logo missing: {LOGO_PATH}")
-
-    st.markdown('<p class="sb-title">Energy Forecast</p>', unsafe_allow_html=True)
-    st.markdown('<p class="sb-sub">Central vs Federated inference</p>', unsafe_allow_html=True)
-    st.markdown('</div>', unsafe_allow_html=True)
+        st.image(str(LOGO_PATH), use_container_width=True)
+    st.markdown("### Energy Forecast")
+    st.caption("Central vs Federated inference")
 
     st.markdown("## Controls")
     model_choice = st.selectbox("Model", ["Best (auto)", "Central", "Federated"])
     uploaded = st.file_uploader("Upload CSV (Time, Aggregate, Appliance1..9)", type=["csv"])
     st.markdown("---")
     show_debug = st.toggle("Debug mode", value=False)
-    
 
 
 # ---------------- Hero ----------------
@@ -253,82 +343,157 @@ st.markdown(
 st.write("")
 
 
-if uploaded is None:
-    st.info("Upload a CSV to start.")
-    st.stop()
-
-df_raw = pd.read_csv(uploaded)
+tab_forecast, tab_dashboard, tab_details = st.tabs(["Forecast", "Dashboard", "Details"])
 
 
-# ---------------- Run inference ----------------
-choices_to_try = ["Central", "Federated"] if model_choice == "Best (auto)" else [model_choice]
-results = {}
-skipped = []
+with tab_forecast:
+    if uploaded is None:
+        st.info("Upload a CSV to start.")
+        st.stop()
 
-for choice in choices_to_try:
-    try:
-        model = load_model(choice)
-        agg_scaler, app_scaler = load_scalers(choice)
+    df_raw = pd.read_csv(uploaded)
 
-        df, X, idx = make_sequences_strict(df_raw, agg_scaler, app_scaler)
-        _require(len(X) > 0, f"{choice}: Need at least {SEQLEN + OUTSTEPS} rows after resampling (got {len(df)}).")
+    choices_to_try = ["Central", "Federated"] if model_choice == "Best (auto)" else [model_choice]
+    results = {}
+    skipped = []
 
-        times_last, ytrue_last, ypred_last = predict_last_window(model, agg_scaler, X, idx, df)
+    for choice in choices_to_try:
+        try:
+            model = load_model(choice)
+            agg_scaler, app_scaler = load_scalers(choice)
 
-        results[choice] = dict(
-            df=df, X=X,
-            times_last=times_last,
-            ytrue_last=ytrue_last,
-            ypred_last=ypred_last,
-            mae_model=mae(ytrue_last, ypred_last),
-        )
-    except Exception as e:
-        skipped.append(f"{choice} skipped: {e}")
+            df, X, idx = make_sequences_strict(df_raw, agg_scaler, app_scaler)
+            _require(len(X) > 0, f"{choice}: Need at least {SEQLEN + OUTSTEPS} rows after resampling (got {len(df)}).")
 
-if model_choice == "Best (auto)":
-    for s in skipped:
-        st.warning(s)
+            times_last, ytrue_last, ypred_last = predict_last_window(model, agg_scaler, X, idx, df)
 
-_require(len(results) > 0, "No usable model found. Check model/scaler files.")
+            results[choice] = dict(
+                df=df, X=X,
+                times_last=times_last,
+                ytrue_last=ytrue_last,
+                ypred_last=ypred_last,
+                mae_model=mae(ytrue_last, ypred_last),
+                rmse_model=rmse(ytrue_last, ypred_last),
+            )
+        except Exception as e:
+            skipped.append(f"{choice} skipped: {e}")
 
-best = min(results.keys(), key=lambda k: results[k]["mae_model"])
-r = results[best]
+    if model_choice == "Best (auto)":
+        for s in skipped:
+            st.warning(s)
 
+    _require(len(results) > 0, "No usable model found. Check model/scaler files.")
 
-# ---------------- KPIs ----------------
-c1, c2, c3, c4 = st.columns(4)
-with c1: kpi_card("Selected model", best, "🧠")
-with c2: kpi_card("MAE (last horizon)", f"{r['mae_model']:.2f} W", "📉")
-with c3: kpi_card("Rows (resampled)", f"{len(r['df'])}", "🧾")
-with c4: kpi_card("Sequences", f"{len(r['X'])}", "🧩")
+    best = min(results.keys(), key=lambda k: results[k]["mae_model"])
+    r = results[best]
 
-st.write("")
+    c1, c2, c3, c4, c5 = st.columns(5)
+    with c1:
+        kpi_card("Selected model", best, "🧠")
+    with c2:
+        kpi_card("MAE (last horizon)", f"{r['mae_model']:.4f}", "📉")
+    with c3:
+        kpi_card("RMSE (last horizon)", f"{r['rmse_model']:.4f}", "📐")
+    with c4:
+        kpi_card("Rows (resampled)", f"{len(r['df'])}", "🧾")
+    with c5:
+        kpi_card("Sequences", f"{len(r['X'])}", "🧩")
 
+    st.write("")
 
-# ---------------- Tabs ----------------
-tab1, tab2 = st.tabs(["Forecast", "Details"])
+    top_left, top_right = st.columns([1.1, 1.9], vertical_alignment="top")
 
-with tab1:
-    left, right = st.columns([1.1, 1.9], vertical_alignment="top")
-
-    with left:
+    with top_left:
         st.markdown('<div class="card">', unsafe_allow_html=True)
         st.markdown("### Latest forecast")
         table = pd.DataFrame({
             "Time": r["times_last"],
-            "True (W)": np.round(r["ytrue_last"], 3),
-            "Pred (W)": np.round(r["ypred_last"], 3),
-            "Abs error (W)": np.round(np.abs(r["ytrue_last"] - r["ypred_last"]), 3),
+            "True (W)": np.round(r["ytrue_last"], 2),
+            "Pred (W)": np.round(r["ypred_last"], 2),
+            "Abs error (W)": np.round(np.abs(r["ytrue_last"] - r["ypred_last"]), 2),
         })
         st.dataframe(table, use_container_width=True, hide_index=True)
         st.markdown("</div>", unsafe_allow_html=True)
 
-    with right:
+    with top_right:
         st.markdown('<div class="card">', unsafe_allow_html=True)
-        st.plotly_chart(make_plot(r["times_last"], r["ytrue_last"], r["ypred_last"]), use_container_width=True)
+        st.plotly_chart(
+            make_forecast_plot(r["times_last"], r["ytrue_last"], r["ypred_last"]),
+            use_container_width=True
+        )
         st.markdown("</div>", unsafe_allow_html=True)
 
-with tab2:
+    st.markdown('<div class="card">', unsafe_allow_html=True)
+    st.plotly_chart(
+        make_distribution_plot(r["df"]["Aggregate"].values, sample_n=220, nbins=45),
+        use_container_width=True
+    )
+    st.markdown("</div>", unsafe_allow_html=True)
+
+
+with tab_dashboard:
+    st.markdown('<div class="card">', unsafe_allow_html=True)
+    st.markdown("### Experiments")
+
+    exp_df = load_experiments(EXPERIMENTS_CSV_PATH)
+    if exp_df is None:
+        st.warning(f"Experiments CSV not found: {EXPERIMENTS_CSV_PATH}")
+    else:
+        f1, f2, f3 = st.columns(3)
+        with f1:
+            exp_filter = st.multiselect(
+                "exp",
+                sorted(exp_df["exp"].dropna().unique().tolist()),
+                default=sorted(exp_df["exp"].dropna().unique().tolist()),
+            )
+        with f2:
+            iid_filter = st.multiselect(
+                "iid",
+                sorted(exp_df["iid"].dropna().unique().tolist()),
+                default=sorted(exp_df["iid"].dropna().unique().tolist()),
+            )
+        with f3:
+            metric_choice = st.selectbox("Metric", ["MAE", "RMSE", "R2"], index=0)
+
+        view = exp_df.copy()
+        if "exp" in view.columns and exp_filter:
+            view = view[view["exp"].isin(exp_filter)]
+        if "iid" in view.columns and iid_filter:
+            view = view[view["iid"].isin(iid_filter)]
+
+        st.dataframe(view, use_container_width=True, hide_index=True)
+
+        st.markdown("#### Comparison chart")
+        title = f"{metric_choice} (lower is better)" if metric_choice in ["MAE", "RMSE"] else f"{metric_choice} (higher is better)"
+
+        fig = px.bar(
+            view,
+            x="run_tag" if "run_tag" in view.columns else "exp",
+            y=metric_choice,
+            color="mode" if "mode" in view.columns else None,
+            barmode="group",
+            title=title,
+        )
+        fig.update_layout(height=420, margin=dict(l=10, r=10, t=50, b=10), template="plotly_white")
+        st.plotly_chart(fig, use_container_width=True)
+
+    st.markdown("</div>", unsafe_allow_html=True)
+
+    st.markdown('<div class="card">', unsafe_allow_html=True)
+    st.markdown("### Centralized vs Federated Comparison")
+
+    if os.path.exists(COMPARISON_PNG_PATH):
+        # Center the image + cap its width so it doesn't look huge
+        col_l, col_c, col_r = st.columns([1, 3, 1])
+        with col_c:
+            st.image(COMPARISON_PNG_PATH, width=COMPARISON_PNG_WIDTH)
+    else:
+        st.warning(f"PNG not found: {COMPARISON_PNG_PATH}")
+
+    st.markdown("</div>", unsafe_allow_html=True)
+
+
+with tab_details:
     st.markdown('<div class="card">', unsafe_allow_html=True)
     st.markdown("### Debug / artifacts")
 
@@ -338,6 +503,8 @@ with tab2:
         st.write("Scaler dir:", os.path.exists(SCALER_DIR), SCALER_DIR)
         st.write("Central scalers:", os.path.exists(CENTRAL_AGG_SCALER), os.path.exists(CENTRAL_APP_SCALER))
         st.write("Federated scalers:", os.path.exists(FED_AGG_SCALER), os.path.exists(FED_APP_SCALER))
+        st.write("Experiments CSV:", os.path.exists(EXPERIMENTS_CSV_PATH), EXPERIMENTS_CSV_PATH)
+        st.write("Comparison PNG:", os.path.exists(COMPARISON_PNG_PATH), COMPARISON_PNG_PATH)
     else:
         st.info("Enable 'Debug mode' in the sidebar to show artifacts.")
 
