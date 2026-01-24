@@ -1,4 +1,4 @@
-flwr[simulation]==1.7.0
+streamlit
 tensorflow
 numpy
 pandas
