@@ -288,7 +288,7 @@ def kpi_card(label: str, value: str, icon: str):
     )
 
 
-@st.cache_data
+@st.cache_data(ttl=60)
 def load_experiments(csv_path: str):
     if not os.path.exists(csv_path):
         return None
