@@ -45,3 +45,6 @@ yarn-error.log*
 # Generated data
 *.sqlite3
 *.db
+
+# Local REFIT datasets - do not upload to GitHub
+data/CLEAN_House*.csv
