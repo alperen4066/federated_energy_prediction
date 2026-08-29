@@ -1,0 +1,2854 @@
+{
+  "experiment_id": "hybrid_5client_run_01",
+  "house_id": 3,
+  "samples": [
+    {
+      "timestamp": "2026-08-29T22:56:52.469121",
+      "process_cpu_percent": 0.0,
+      "system_cpu_percent": 100.0,
+      "process_ram_mb": 765.18359375,
+      "system_ram_percent": 75.9,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T22:56:53.470337",
+      "process_cpu_percent": 101.8,
+      "system_cpu_percent": 57.8,
+      "process_ram_mb": 1100.8671875,
+      "system_ram_percent": 72.4,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T22:56:54.470919",
+      "process_cpu_percent": 115.9,
+      "system_cpu_percent": 61.3,
+      "process_ram_mb": 1341.796875,
+      "system_ram_percent": 85.0,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T22:56:55.475067",
+      "process_cpu_percent": 120.7,
+      "system_cpu_percent": 66.6,
+      "process_ram_mb": 1357.9453125,
+      "system_ram_percent": 85.2,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T22:56:56.476486",
+      "process_cpu_percent": 114.7,
+      "system_cpu_percent": 62.7,
+      "process_ram_mb": 1335.3984375,
+      "system_ram_percent": 86.1,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T22:56:57.479474",
+      "process_cpu_percent": 119.8,
+      "system_cpu_percent": 67.2,
+      "process_ram_mb": 1376.91796875,
+      "system_ram_percent": 86.9,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T22:56:58.482258",
+      "process_cpu_percent": 118.7,
+      "system_cpu_percent": 66.3,
+      "process_ram_mb": 1348.33984375,
+      "system_ram_percent": 86.7,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T22:56:59.483501",
+      "process_cpu_percent": 108.7,
+      "system_cpu_percent": 65.5,
+      "process_ram_mb": 1348.33984375,
+      "system_ram_percent": 86.5,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T22:57:00.485189",
+      "process_cpu_percent": 124.8,
+      "system_cpu_percent": 66.3,
+      "process_ram_mb": 1390.84375,
+      "system_ram_percent": 86.8,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T22:57:01.488695",
+      "process_cpu_percent": 115.7,
+      "system_cpu_percent": 64.3,
+      "process_ram_mb": 1365.87890625,
+      "system_ram_percent": 86.7,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T22:57:02.489667",
+      "process_cpu_percent": 121.7,
+      "system_cpu_percent": 65.1,
+      "process_ram_mb": 1378.43359375,
+      "system_ram_percent": 86.6,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T22:57:03.491707",
+      "process_cpu_percent": 117.8,
+      "system_cpu_percent": 65.1,
+      "process_ram_mb": 1379.84765625,
+      "system_ram_percent": 86.4,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T22:57:04.492450",
+      "process_cpu_percent": 119.8,
+      "system_cpu_percent": 64.4,
+      "process_ram_mb": 1383.66015625,
+      "system_ram_percent": 86.0,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T22:57:05.494307",
+      "process_cpu_percent": 117.9,
+      "system_cpu_percent": 64.3,
+      "process_ram_mb": 1385.0703125,
+      "system_ram_percent": 86.1,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T22:57:06.495415",
+      "process_cpu_percent": 115.8,
+      "system_cpu_percent": 64.3,
+      "process_ram_mb": 1396.3203125,
+      "system_ram_percent": 85.6,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T22:57:07.498164",
+      "process_cpu_percent": 123.8,
+      "system_cpu_percent": 64.3,
+      "process_ram_mb": 1372.35546875,
+      "system_ram_percent": 85.3,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T22:57:08.499542",
+      "process_cpu_percent": 112.7,
+      "system_cpu_percent": 65.7,
+      "process_ram_mb": 1382.4140625,
+      "system_ram_percent": 85.6,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T22:57:09.500809",
+      "process_cpu_percent": 128.8,
+      "system_cpu_percent": 66.6,
+      "process_ram_mb": 1406.41796875,
+      "system_ram_percent": 85.8,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T22:57:10.507768",
+      "process_cpu_percent": 112.3,
+      "system_cpu_percent": 64.3,
+      "process_ram_mb": 1374.86328125,
+      "system_ram_percent": 85.7,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T22:57:11.509406",
+      "process_cpu_percent": 124.8,
+      "system_cpu_percent": 66.4,
+      "process_ram_mb": 1386.86328125,
+      "system_ram_percent": 85.9,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T22:57:12.512946",
+      "process_cpu_percent": 114.8,
+      "system_cpu_percent": 63.8,
+      "process_ram_mb": 1388.2734375,
+      "system_ram_percent": 85.8,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T22:57:13.514724",
+      "process_cpu_percent": 124.6,
+      "system_cpu_percent": 66.5,
+      "process_ram_mb": 1403.6953125,
+      "system_ram_percent": 86.1,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T22:57:14.518526",
+      "process_cpu_percent": 112.8,
+      "system_cpu_percent": 64.0,
+      "process_ram_mb": 1369.2265625,
+      "system_ram_percent": 85.7,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T22:57:15.520413",
+      "process_cpu_percent": 126.4,
+      "system_cpu_percent": 66.3,
+      "process_ram_mb": 1405.1015625,
+      "system_ram_percent": 86.1,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T22:57:16.522783",
+      "process_cpu_percent": 112.8,
+      "system_cpu_percent": 63.3,
+      "process_ram_mb": 1370.6328125,
+      "system_ram_percent": 85.7,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T22:57:17.523673",
+      "process_cpu_percent": 124.8,
+      "system_cpu_percent": 66.7,
+      "process_ram_mb": 1382.6328125,
+      "system_ram_percent": 85.9,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T22:57:18.532273",
+      "process_cpu_percent": 111.6,
+      "system_cpu_percent": 67.1,
+      "process_ram_mb": 1382.63671875,
+      "system_ram_percent": 85.7,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T22:57:19.532953",
+      "process_cpu_percent": 114.3,
+      "system_cpu_percent": 69.0,
+      "process_ram_mb": 1406.51171875,
+      "system_ram_percent": 86.1,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T22:57:20.535202",
+      "process_cpu_percent": 118.9,
+      "system_cpu_percent": 64.3,
+      "process_ram_mb": 1372.04296875,
+      "system_ram_percent": 85.8,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T22:57:21.537249",
+      "process_cpu_percent": 112.8,
+      "system_cpu_percent": 63.7,
+      "process_ram_mb": 1395.91796875,
+      "system_ram_percent": 85.9,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T22:57:22.539172",
+      "process_cpu_percent": 124.7,
+      "system_cpu_percent": 65.6,
+      "process_ram_mb": 1384.04296875,
+      "system_ram_percent": 85.8,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T22:57:23.541174",
+      "process_cpu_percent": 112.9,
+      "system_cpu_percent": 64.8,
+      "process_ram_mb": 1385.44921875,
+      "system_ram_percent": 85.8,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T22:57:24.542447",
+      "process_cpu_percent": 124.7,
+      "system_cpu_percent": 66.3,
+      "process_ram_mb": 1398.32421875,
+      "system_ram_percent": 86.0,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T22:57:25.544320",
+      "process_cpu_percent": 113.8,
+      "system_cpu_percent": 64.4,
+      "process_ram_mb": 1374.859375,
+      "system_ram_percent": 85.7,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T22:57:26.545742",
+      "process_cpu_percent": 124.8,
+      "system_cpu_percent": 65.6,
+      "process_ram_mb": 1410.734375,
+      "system_ram_percent": 85.9,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T22:57:27.548325",
+      "process_cpu_percent": 114.8,
+      "system_cpu_percent": 64.9,
+      "process_ram_mb": 1376.265625,
+      "system_ram_percent": 85.8,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T22:57:28.549602",
+      "process_cpu_percent": 121.7,
+      "system_cpu_percent": 65.7,
+      "process_ram_mb": 1412.140625,
+      "system_ram_percent": 86.1,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T22:57:29.551528",
+      "process_cpu_percent": 116.7,
+      "system_cpu_percent": 64.1,
+      "process_ram_mb": 1376.26953125,
+      "system_ram_percent": 86.1,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T22:57:30.552484",
+      "process_cpu_percent": 122.9,
+      "system_cpu_percent": 66.1,
+      "process_ram_mb": 1412.14453125,
+      "system_ram_percent": 86.3,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T22:57:31.557195",
+      "process_cpu_percent": 116.8,
+      "system_cpu_percent": 63.1,
+      "process_ram_mb": 1377.67578125,
+      "system_ram_percent": 86.2,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T22:57:32.563099",
+      "process_cpu_percent": 123.5,
+      "system_cpu_percent": 67.8,
+      "process_ram_mb": 1413.55078125,
+      "system_ram_percent": 86.2,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T22:57:33.565737",
+      "process_cpu_percent": 114.2,
+      "system_cpu_percent": 65.5,
+      "process_ram_mb": 1377.6796875,
+      "system_ram_percent": 85.9,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T22:57:34.567652",
+      "process_cpu_percent": 118.8,
+      "system_cpu_percent": 65.8,
+      "process_ram_mb": 1425.5546875,
+      "system_ram_percent": 86.2,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T22:57:35.571222",
+      "process_cpu_percent": 121.7,
+      "system_cpu_percent": 65.0,
+      "process_ram_mb": 1379.0859375,
+      "system_ram_percent": 86.0,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T22:57:36.576412",
+      "process_cpu_percent": 119.1,
+      "system_cpu_percent": 65.4,
+      "process_ram_mb": 1391.0859375,
+      "system_ram_percent": 86.0,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T22:57:37.577291",
+      "process_cpu_percent": 119.9,
+      "system_cpu_percent": 65.2,
+      "process_ram_mb": 1391.09375,
+      "system_ram_percent": 85.9,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T22:57:38.578067",
+      "process_cpu_percent": 116.9,
+      "system_cpu_percent": 66.1,
+      "process_ram_mb": 1414.96875,
+      "system_ram_percent": 85.9,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T22:57:39.584634",
+      "process_cpu_percent": 122.4,
+      "system_cpu_percent": 65.1,
+      "process_ram_mb": 1380.5,
+      "system_ram_percent": 86.0,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T22:57:40.586377",
+      "process_cpu_percent": 114.7,
+      "system_cpu_percent": 63.8,
+      "process_ram_mb": 1416.375,
+      "system_ram_percent": 86.1,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T22:57:41.590384",
+      "process_cpu_percent": 123.8,
+      "system_cpu_percent": 65.5,
+      "process_ram_mb": 1380.5,
+      "system_ram_percent": 86.1,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T22:57:42.596392",
+      "process_cpu_percent": 113.0,
+      "system_cpu_percent": 63.0,
+      "process_ram_mb": 1394.78125,
+      "system_ram_percent": 86.1,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T22:57:43.597463",
+      "process_cpu_percent": 126.9,
+      "system_cpu_percent": 67.3,
+      "process_ram_mb": 1381.90625,
+      "system_ram_percent": 86.2,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T22:57:44.609613",
+      "process_cpu_percent": 103.8,
+      "system_cpu_percent": 57.5,
+      "process_ram_mb": 1383.3125,
+      "system_ram_percent": 86.0,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T22:57:45.610618",
+      "process_cpu_percent": 113.7,
+      "system_cpu_percent": 63.9,
+      "process_ram_mb": 1419.1875,
+      "system_ram_percent": 86.3,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T22:57:46.612348",
+      "process_cpu_percent": 120.8,
+      "system_cpu_percent": 64.8,
+      "process_ram_mb": 1384.71875,
+      "system_ram_percent": 86.2,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T22:57:47.613499",
+      "process_cpu_percent": 113.8,
+      "system_cpu_percent": 63.8,
+      "process_ram_mb": 1396.71875,
+      "system_ram_percent": 86.0,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T22:57:48.615538",
+      "process_cpu_percent": 123.8,
+      "system_cpu_percent": 66.3,
+      "process_ram_mb": 1398.125,
+      "system_ram_percent": 86.0,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T22:57:49.616969",
+      "process_cpu_percent": 113.8,
+      "system_cpu_percent": 64.1,
+      "process_ram_mb": 1398.125,
+      "system_ram_percent": 86.2,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T22:57:50.619356",
+      "process_cpu_percent": 126.8,
+      "system_cpu_percent": 65.9,
+      "process_ram_mb": 1386.125,
+      "system_ram_percent": 86.1,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T22:57:51.620881",
+      "process_cpu_percent": 111.8,
+      "system_cpu_percent": 63.4,
+      "process_ram_mb": 1398.0,
+      "system_ram_percent": 86.1,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T22:57:52.622237",
+      "process_cpu_percent": 122.8,
+      "system_cpu_percent": 65.9,
+      "process_ram_mb": 1422.0,
+      "system_ram_percent": 86.5,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T22:57:53.623569",
+      "process_cpu_percent": 113.9,
+      "system_cpu_percent": 63.3,
+      "process_ram_mb": 1387.53125,
+      "system_ram_percent": 86.0,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T22:57:54.624321",
+      "process_cpu_percent": 121.8,
+      "system_cpu_percent": 65.4,
+      "process_ram_mb": 1423.40625,
+      "system_ram_percent": 86.2,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T22:57:55.625995",
+      "process_cpu_percent": 117.9,
+      "system_cpu_percent": 64.6,
+      "process_ram_mb": 1387.53125,
+      "system_ram_percent": 86.0,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T22:57:56.627168",
+      "process_cpu_percent": 118.8,
+      "system_cpu_percent": 65.6,
+      "process_ram_mb": 1423.4296875,
+      "system_ram_percent": 86.3,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T22:57:57.630807",
+      "process_cpu_percent": 120.8,
+      "system_cpu_percent": 65.8,
+      "process_ram_mb": 1387.5546875,
+      "system_ram_percent": 86.2,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T22:57:58.632137",
+      "process_cpu_percent": 117.6,
+      "system_cpu_percent": 65.2,
+      "process_ram_mb": 1423.4296875,
+      "system_ram_percent": 86.5,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T22:57:59.636210",
+      "process_cpu_percent": 120.7,
+      "system_cpu_percent": 65.5,
+      "process_ram_mb": 1387.5546875,
+      "system_ram_percent": 86.3,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T22:58:00.639453",
+      "process_cpu_percent": 117.4,
+      "system_cpu_percent": 64.7,
+      "process_ram_mb": 1399.5546875,
+      "system_ram_percent": 86.3,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T22:58:01.641751",
+      "process_cpu_percent": 116.9,
+      "system_cpu_percent": 62.0,
+      "process_ram_mb": 1399.5546875,
+      "system_ram_percent": 86.4,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T22:58:02.644143",
+      "process_cpu_percent": 111.8,
+      "system_cpu_percent": 63.4,
+      "process_ram_mb": 1399.5546875,
+      "system_ram_percent": 85.9,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T22:58:03.645753",
+      "process_cpu_percent": 122.7,
+      "system_cpu_percent": 65.5,
+      "process_ram_mb": 1423.4296875,
+      "system_ram_percent": 86.2,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T22:58:04.855630",
+      "process_cpu_percent": 111.7,
+      "system_cpu_percent": 63.6,
+      "process_ram_mb": 1391.20703125,
+      "system_ram_percent": 86.0,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T22:58:05.856802",
+      "process_cpu_percent": 122.6,
+      "system_cpu_percent": 63.9,
+      "process_ram_mb": 1427.08203125,
+      "system_ram_percent": 86.3,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T22:58:06.863639",
+      "process_cpu_percent": 116.9,
+      "system_cpu_percent": 64.7,
+      "process_ram_mb": 1391.20703125,
+      "system_ram_percent": 86.2,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T22:58:07.865253",
+      "process_cpu_percent": 124.2,
+      "system_cpu_percent": 65.0,
+      "process_ram_mb": 1427.08203125,
+      "system_ram_percent": 86.4,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T22:58:08.867926",
+      "process_cpu_percent": 116.8,
+      "system_cpu_percent": 65.8,
+      "process_ram_mb": 1392.61328125,
+      "system_ram_percent": 86.1,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T22:58:09.869218",
+      "process_cpu_percent": 119.7,
+      "system_cpu_percent": 63.9,
+      "process_ram_mb": 1404.61328125,
+      "system_ram_percent": 86.1,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T22:58:10.872434",
+      "process_cpu_percent": 119.9,
+      "system_cpu_percent": 64.3,
+      "process_ram_mb": 1404.6171875,
+      "system_ram_percent": 86.1,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T22:58:11.874067",
+      "process_cpu_percent": 118.6,
+      "system_cpu_percent": 65.1,
+      "process_ram_mb": 1428.4921875,
+      "system_ram_percent": 86.3,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T22:58:12.877027",
+      "process_cpu_percent": 120.8,
+      "system_cpu_percent": 64.8,
+      "process_ram_mb": 1394.0234375,
+      "system_ram_percent": 86.1,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T22:58:13.878049",
+      "process_cpu_percent": 116.7,
+      "system_cpu_percent": 65.9,
+      "process_ram_mb": 1429.8984375,
+      "system_ram_percent": 86.3,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T22:58:14.881420",
+      "process_cpu_percent": 120.9,
+      "system_cpu_percent": 65.0,
+      "process_ram_mb": 1394.0234375,
+      "system_ram_percent": 86.1,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T22:58:15.882909",
+      "process_cpu_percent": 117.6,
+      "system_cpu_percent": 64.6,
+      "process_ram_mb": 1406.0234375,
+      "system_ram_percent": 86.6,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T22:58:16.885653",
+      "process_cpu_percent": 124.8,
+      "system_cpu_percent": 64.6,
+      "process_ram_mb": 1407.4296875,
+      "system_ram_percent": 86.2,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T22:58:17.889107",
+      "process_cpu_percent": 108.6,
+      "system_cpu_percent": 63.4,
+      "process_ram_mb": 1407.4296875,
+      "system_ram_percent": 86.3,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T22:58:18.890581",
+      "process_cpu_percent": 123.7,
+      "system_cpu_percent": 65.6,
+      "process_ram_mb": 1431.3046875,
+      "system_ram_percent": 86.5,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T22:58:19.893492",
+      "process_cpu_percent": 114.7,
+      "system_cpu_percent": 65.6,
+      "process_ram_mb": 1395.4296875,
+      "system_ram_percent": 86.4,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T22:58:20.894672",
+      "process_cpu_percent": 115.8,
+      "system_cpu_percent": 62.8,
+      "process_ram_mb": 1431.3046875,
+      "system_ram_percent": 86.5,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T22:58:21.895597",
+      "process_cpu_percent": 123.8,
+      "system_cpu_percent": 65.3,
+      "process_ram_mb": 1431.3046875,
+      "system_ram_percent": 86.5,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T22:58:22.898748",
+      "process_cpu_percent": 109.8,
+      "system_cpu_percent": 63.5,
+      "process_ram_mb": 1395.4296875,
+      "system_ram_percent": 86.2,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T22:58:23.901088",
+      "process_cpu_percent": 118.7,
+      "system_cpu_percent": 64.9,
+      "process_ram_mb": 1407.4296875,
+      "system_ram_percent": 86.2,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T22:58:24.905468",
+      "process_cpu_percent": 119.5,
+      "system_cpu_percent": 66.9,
+      "process_ram_mb": 1407.4296875,
+      "system_ram_percent": 86.1,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T22:58:25.909124",
+      "process_cpu_percent": 109.7,
+      "system_cpu_percent": 61.6,
+      "process_ram_mb": 1407.4296875,
+      "system_ram_percent": 86.1,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T22:58:26.913274",
+      "process_cpu_percent": 123.4,
+      "system_cpu_percent": 66.3,
+      "process_ram_mb": 1431.3046875,
+      "system_ram_percent": 86.3,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T22:58:27.915532",
+      "process_cpu_percent": 113.6,
+      "system_cpu_percent": 63.9,
+      "process_ram_mb": 1395.4296875,
+      "system_ram_percent": 86.1,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T22:58:28.916206",
+      "process_cpu_percent": 119.8,
+      "system_cpu_percent": 65.8,
+      "process_ram_mb": 1431.3046875,
+      "system_ram_percent": 86.3,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T22:58:29.917653",
+      "process_cpu_percent": 118.9,
+      "system_cpu_percent": 64.6,
+      "process_ram_mb": 1396.8359375,
+      "system_ram_percent": 86.2,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T22:58:30.918623",
+      "process_cpu_percent": 119.9,
+      "system_cpu_percent": 65.8,
+      "process_ram_mb": 1432.7109375,
+      "system_ram_percent": 86.4,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T22:58:31.921115",
+      "process_cpu_percent": 118.8,
+      "system_cpu_percent": 62.2,
+      "process_ram_mb": 1396.8359375,
+      "system_ram_percent": 86.3,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T22:58:32.923680",
+      "process_cpu_percent": 116.8,
+      "system_cpu_percent": 66.1,
+      "process_ram_mb": 1432.7109375,
+      "system_ram_percent": 86.5,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T22:58:33.926520",
+      "process_cpu_percent": 121.7,
+      "system_cpu_percent": 64.8,
+      "process_ram_mb": 1396.8359375,
+      "system_ram_percent": 86.3,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T22:58:34.928076",
+      "process_cpu_percent": 117.7,
+      "system_cpu_percent": 63.7,
+      "process_ram_mb": 1432.7109375,
+      "system_ram_percent": 86.5,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T22:58:35.928924",
+      "process_cpu_percent": 122.8,
+      "system_cpu_percent": 66.3,
+      "process_ram_mb": 1396.8359375,
+      "system_ram_percent": 86.4,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T22:58:36.932691",
+      "process_cpu_percent": 117.9,
+      "system_cpu_percent": 63.5,
+      "process_ram_mb": 1432.7109375,
+      "system_ram_percent": 86.7,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T22:58:37.934165",
+      "process_cpu_percent": 120.6,
+      "system_cpu_percent": 67.4,
+      "process_ram_mb": 1396.83984375,
+      "system_ram_percent": 86.3,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T22:58:38.939552",
+      "process_cpu_percent": 114.8,
+      "system_cpu_percent": 64.1,
+      "process_ram_mb": 1420.71484375,
+      "system_ram_percent": 86.5,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T22:58:39.940453",
+      "process_cpu_percent": 125.4,
+      "system_cpu_percent": 66.5,
+      "process_ram_mb": 1432.71484375,
+      "system_ram_percent": 86.6,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T22:58:40.944787",
+      "process_cpu_percent": 111.9,
+      "system_cpu_percent": 62.7,
+      "process_ram_mb": 1420.71484375,
+      "system_ram_percent": 86.7,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T22:58:41.947966",
+      "process_cpu_percent": 125.4,
+      "system_cpu_percent": 66.5,
+      "process_ram_mb": 1408.83984375,
+      "system_ram_percent": 86.8,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T22:58:42.951037",
+      "process_cpu_percent": 112.7,
+      "system_cpu_percent": 63.5,
+      "process_ram_mb": 1408.83984375,
+      "system_ram_percent": 86.4,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T22:58:43.957134",
+      "process_cpu_percent": 123.7,
+      "system_cpu_percent": 67.7,
+      "process_ram_mb": 1432.71484375,
+      "system_ram_percent": 86.5,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T22:58:44.960375",
+      "process_cpu_percent": 114.2,
+      "system_cpu_percent": 63.1,
+      "process_ram_mb": 1396.83984375,
+      "system_ram_percent": 86.3,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T22:58:45.961990",
+      "process_cpu_percent": 124.6,
+      "system_cpu_percent": 66.6,
+      "process_ram_mb": 1432.71484375,
+      "system_ram_percent": 86.5,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T22:58:46.963470",
+      "process_cpu_percent": 113.8,
+      "system_cpu_percent": 61.1,
+      "process_ram_mb": 1396.83984375,
+      "system_ram_percent": 86.4,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T22:58:47.964596",
+      "process_cpu_percent": 119.8,
+      "system_cpu_percent": 66.1,
+      "process_ram_mb": 1408.83984375,
+      "system_ram_percent": 86.5,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T22:58:48.966467",
+      "process_cpu_percent": 116.8,
+      "system_cpu_percent": 65.7,
+      "process_ram_mb": 1408.83984375,
+      "system_ram_percent": 86.2,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T22:58:49.967638",
+      "process_cpu_percent": 120.8,
+      "system_cpu_percent": 64.8,
+      "process_ram_mb": 1408.83984375,
+      "system_ram_percent": 86.5,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T22:58:50.970393",
+      "process_cpu_percent": 117.7,
+      "system_cpu_percent": 64.5,
+      "process_ram_mb": 1408.83984375,
+      "system_ram_percent": 86.4,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T22:58:51.971987",
+      "process_cpu_percent": 115.9,
+      "system_cpu_percent": 63.3,
+      "process_ram_mb": 1432.71484375,
+      "system_ram_percent": 86.6,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T22:58:52.972885",
+      "process_cpu_percent": 122.8,
+      "system_cpu_percent": 67.1,
+      "process_ram_mb": 1396.83984375,
+      "system_ram_percent": 86.2,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T22:58:53.974672",
+      "process_cpu_percent": 114.9,
+      "system_cpu_percent": 63.6,
+      "process_ram_mb": 1422.21484375,
+      "system_ram_percent": 86.2,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T22:58:54.977282",
+      "process_cpu_percent": 121.8,
+      "system_cpu_percent": 66.9,
+      "process_ram_mb": 1396.83984375,
+      "system_ram_percent": 86.2,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T22:58:55.979587",
+      "process_cpu_percent": 114.6,
+      "system_cpu_percent": 63.2,
+      "process_ram_mb": 1420.71484375,
+      "system_ram_percent": 86.3,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T22:58:56.982361",
+      "process_cpu_percent": 124.8,
+      "system_cpu_percent": 66.1,
+      "process_ram_mb": 1432.71484375,
+      "system_ram_percent": 86.6,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T22:58:57.983864",
+      "process_cpu_percent": 111.7,
+      "system_cpu_percent": 63.0,
+      "process_ram_mb": 1396.83984375,
+      "system_ram_percent": 86.4,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T22:58:58.984556",
+      "process_cpu_percent": 120.9,
+      "system_cpu_percent": 67.3,
+      "process_ram_mb": 1432.71484375,
+      "system_ram_percent": 86.5,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T22:58:59.989262",
+      "process_cpu_percent": 117.9,
+      "system_cpu_percent": 63.9,
+      "process_ram_mb": 1396.83984375,
+      "system_ram_percent": 86.2,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T22:59:00.990422",
+      "process_cpu_percent": 116.4,
+      "system_cpu_percent": 62.2,
+      "process_ram_mb": 1421.21484375,
+      "system_ram_percent": 86.4,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T22:59:01.992214",
+      "process_cpu_percent": 121.9,
+      "system_cpu_percent": 65.7,
+      "process_ram_mb": 1421.21484375,
+      "system_ram_percent": 86.4,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T22:59:02.994238",
+      "process_cpu_percent": 114.8,
+      "system_cpu_percent": 64.7,
+      "process_ram_mb": 1433.21484375,
+      "system_ram_percent": 86.4,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T22:59:03.996123",
+      "process_cpu_percent": 122.8,
+      "system_cpu_percent": 67.3,
+      "process_ram_mb": 1396.83984375,
+      "system_ram_percent": 86.4,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T22:59:04.997050",
+      "process_cpu_percent": 114.8,
+      "system_cpu_percent": 62.8,
+      "process_ram_mb": 1427.40234375,
+      "system_ram_percent": 86.5,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T22:59:05.998059",
+      "process_cpu_percent": 124.9,
+      "system_cpu_percent": 66.9,
+      "process_ram_mb": 1432.71484375,
+      "system_ram_percent": 86.4,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T22:59:07.000089",
+      "process_cpu_percent": 111.9,
+      "system_cpu_percent": 62.2,
+      "process_ram_mb": 1408.71484375,
+      "system_ram_percent": 86.3,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T22:59:08.002018",
+      "process_cpu_percent": 127.7,
+      "system_cpu_percent": 68.1,
+      "process_ram_mb": 1432.71484375,
+      "system_ram_percent": 86.5,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T22:59:09.004942",
+      "process_cpu_percent": 110.8,
+      "system_cpu_percent": 63.2,
+      "process_ram_mb": 1396.83984375,
+      "system_ram_percent": 86.3,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T22:59:10.008207",
+      "process_cpu_percent": 128.6,
+      "system_cpu_percent": 68.1,
+      "process_ram_mb": 1432.71484375,
+      "system_ram_percent": 86.7,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T22:59:11.009552",
+      "process_cpu_percent": 113.7,
+      "system_cpu_percent": 62.2,
+      "process_ram_mb": 1396.83984375,
+      "system_ram_percent": 86.4,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T22:59:12.011125",
+      "process_cpu_percent": 124.9,
+      "system_cpu_percent": 66.3,
+      "process_ram_mb": 1421.21484375,
+      "system_ram_percent": 86.4,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T22:59:13.013652",
+      "process_cpu_percent": 113.8,
+      "system_cpu_percent": 63.7,
+      "process_ram_mb": 1421.21484375,
+      "system_ram_percent": 86.4,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T22:59:14.014251",
+      "process_cpu_percent": 123.7,
+      "system_cpu_percent": 65.6,
+      "process_ram_mb": 1421.21484375,
+      "system_ram_percent": 86.5,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T22:59:15.018330",
+      "process_cpu_percent": 113.8,
+      "system_cpu_percent": 63.4,
+      "process_ram_mb": 1421.21484375,
+      "system_ram_percent": 86.4,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T22:59:16.020079",
+      "process_cpu_percent": 115.6,
+      "system_cpu_percent": 63.7,
+      "process_ram_mb": 1433.09375,
+      "system_ram_percent": 86.5,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T22:59:17.021896",
+      "process_cpu_percent": 119.8,
+      "system_cpu_percent": 64.6,
+      "process_ram_mb": 1406.78125,
+      "system_ram_percent": 85.9,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T22:59:18.025427",
+      "process_cpu_percent": 118.5,
+      "system_cpu_percent": 64.3,
+      "process_ram_mb": 1432.71484375,
+      "system_ram_percent": 86.1,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T22:59:19.027939",
+      "process_cpu_percent": 120.8,
+      "system_cpu_percent": 66.7,
+      "process_ram_mb": 1396.84375,
+      "system_ram_percent": 86.2,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T22:59:20.028651",
+      "process_cpu_percent": 117.8,
+      "system_cpu_percent": 63.8,
+      "process_ram_mb": 1432.71875,
+      "system_ram_percent": 86.4,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T22:59:21.030223",
+      "process_cpu_percent": 121.9,
+      "system_cpu_percent": 66.7,
+      "process_ram_mb": 1396.84375,
+      "system_ram_percent": 86.2,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T22:59:22.031668",
+      "process_cpu_percent": 114.8,
+      "system_cpu_percent": 63.5,
+      "process_ram_mb": 1432.71875,
+      "system_ram_percent": 86.6,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T22:59:23.032743",
+      "process_cpu_percent": 123.9,
+      "system_cpu_percent": 67.2,
+      "process_ram_mb": 1432.71875,
+      "system_ram_percent": 86.4,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T22:59:24.035226",
+      "process_cpu_percent": 113.7,
+      "system_cpu_percent": 63.8,
+      "process_ram_mb": 1408.71875,
+      "system_ram_percent": 86.5,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T22:59:25.036813",
+      "process_cpu_percent": 124.8,
+      "system_cpu_percent": 66.3,
+      "process_ram_mb": 1432.71875,
+      "system_ram_percent": 86.6,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T22:59:26.038015",
+      "process_cpu_percent": 114.8,
+      "system_cpu_percent": 63.6,
+      "process_ram_mb": 1418.3671875,
+      "system_ram_percent": 86.8,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T22:59:27.040035",
+      "process_cpu_percent": 124.9,
+      "system_cpu_percent": 65.2,
+      "process_ram_mb": 1432.71875,
+      "system_ram_percent": 86.8,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T22:59:28.042802",
+      "process_cpu_percent": 112.7,
+      "system_cpu_percent": 64.5,
+      "process_ram_mb": 1396.84375,
+      "system_ram_percent": 86.4,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T22:59:29.044784",
+      "process_cpu_percent": 122.8,
+      "system_cpu_percent": 65.4,
+      "process_ram_mb": 1432.71875,
+      "system_ram_percent": 86.6,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T22:59:30.046259",
+      "process_cpu_percent": 113.7,
+      "system_cpu_percent": 64.8,
+      "process_ram_mb": 1396.84375,
+      "system_ram_percent": 86.3,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T22:59:31.047534",
+      "process_cpu_percent": 119.9,
+      "system_cpu_percent": 63.5,
+      "process_ram_mb": 1432.71875,
+      "system_ram_percent": 86.5,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T22:59:32.049261",
+      "process_cpu_percent": 119.8,
+      "system_cpu_percent": 65.7,
+      "process_ram_mb": 1396.84375,
+      "system_ram_percent": 86.3,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T22:59:33.050270",
+      "process_cpu_percent": 113.8,
+      "system_cpu_percent": 64.5,
+      "process_ram_mb": 1408.84375,
+      "system_ram_percent": 86.4,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T22:59:34.053400",
+      "process_cpu_percent": 123.8,
+      "system_cpu_percent": 67.1,
+      "process_ram_mb": 1408.84375,
+      "system_ram_percent": 86.3,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T22:59:35.054838",
+      "process_cpu_percent": 112.7,
+      "system_cpu_percent": 62.9,
+      "process_ram_mb": 1408.84375,
+      "system_ram_percent": 86.2,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T22:59:36.056250",
+      "process_cpu_percent": 126.8,
+      "system_cpu_percent": 67.3,
+      "process_ram_mb": 1432.71875,
+      "system_ram_percent": 86.5,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T22:59:37.058124",
+      "process_cpu_percent": 112.8,
+      "system_cpu_percent": 62.6,
+      "process_ram_mb": 1408.71875,
+      "system_ram_percent": 86.2,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T22:59:38.060341",
+      "process_cpu_percent": 126.8,
+      "system_cpu_percent": 66.0,
+      "process_ram_mb": 1432.71875,
+      "system_ram_percent": 86.6,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T22:59:39.065585",
+      "process_cpu_percent": 111.5,
+      "system_cpu_percent": 64.4,
+      "process_ram_mb": 1396.84375,
+      "system_ram_percent": 86.4,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T22:59:40.066557",
+      "process_cpu_percent": 125.6,
+      "system_cpu_percent": 65.8,
+      "process_ram_mb": 1432.71875,
+      "system_ram_percent": 86.6,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T22:59:41.068411",
+      "process_cpu_percent": 113.9,
+      "system_cpu_percent": 64.5,
+      "process_ram_mb": 1396.84375,
+      "system_ram_percent": 86.2,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T22:59:42.069840",
+      "process_cpu_percent": 126.8,
+      "system_cpu_percent": 65.3,
+      "process_ram_mb": 1408.84375,
+      "system_ram_percent": 86.3,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T22:59:43.072661",
+      "process_cpu_percent": 113.7,
+      "system_cpu_percent": 65.4,
+      "process_ram_mb": 1408.84375,
+      "system_ram_percent": 86.2,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T22:59:44.074724",
+      "process_cpu_percent": 121.7,
+      "system_cpu_percent": 64.0,
+      "process_ram_mb": 1421.21875,
+      "system_ram_percent": 86.4,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T22:59:45.076231",
+      "process_cpu_percent": 118.8,
+      "system_cpu_percent": 65.5,
+      "process_ram_mb": 1421.21875,
+      "system_ram_percent": 86.3,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T22:59:46.082260",
+      "process_cpu_percent": 120.8,
+      "system_cpu_percent": 64.4,
+      "process_ram_mb": 1433.21875,
+      "system_ram_percent": 86.3,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T22:59:47.083821",
+      "process_cpu_percent": 118.3,
+      "system_cpu_percent": 64.6,
+      "process_ram_mb": 1410.75,
+      "system_ram_percent": 86.2,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T22:59:48.086182",
+      "process_cpu_percent": 118.8,
+      "system_cpu_percent": 65.2,
+      "process_ram_mb": 1422.625,
+      "system_ram_percent": 86.3,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T22:59:49.088986",
+      "process_cpu_percent": 118.7,
+      "system_cpu_percent": 65.8,
+      "process_ram_mb": 1422.625,
+      "system_ram_percent": 86.3,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T22:59:50.090357",
+      "process_cpu_percent": 117.7,
+      "system_cpu_percent": 64.4,
+      "process_ram_mb": 1422.625,
+      "system_ram_percent": 86.5,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T22:59:51.091826",
+      "process_cpu_percent": 120.9,
+      "system_cpu_percent": 64.5,
+      "process_ram_mb": 1422.625,
+      "system_ram_percent": 86.4,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T22:59:52.093333",
+      "process_cpu_percent": 116.8,
+      "system_cpu_percent": 65.0,
+      "process_ram_mb": 1434.625,
+      "system_ram_percent": 86.8,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T22:59:53.096287",
+      "process_cpu_percent": 121.9,
+      "system_cpu_percent": 65.3,
+      "process_ram_mb": 1412.15625,
+      "system_ram_percent": 86.6,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T22:59:54.098053",
+      "process_cpu_percent": 115.7,
+      "system_cpu_percent": 66.5,
+      "process_ram_mb": 1424.03125,
+      "system_ram_percent": 86.6,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T22:59:55.100083",
+      "process_cpu_percent": 123.8,
+      "system_cpu_percent": 64.8,
+      "process_ram_mb": 1401.0625,
+      "system_ram_percent": 86.6,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T22:59:56.101227",
+      "process_cpu_percent": 113.7,
+      "system_cpu_percent": 65.4,
+      "process_ram_mb": 1420.3359375,
+      "system_ram_percent": 86.6,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T22:59:57.104632",
+      "process_cpu_percent": 126.8,
+      "system_cpu_percent": 64.7,
+      "process_ram_mb": 1401.0625,
+      "system_ram_percent": 86.6,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T22:59:58.105559",
+      "process_cpu_percent": 112.6,
+      "system_cpu_percent": 65.6,
+      "process_ram_mb": 1414.34375,
+      "system_ram_percent": 86.6,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T22:59:59.108905",
+      "process_cpu_percent": 125.8,
+      "system_cpu_percent": 64.6,
+      "process_ram_mb": 1438.34375,
+      "system_ram_percent": 86.8,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T23:00:00.112113",
+      "process_cpu_percent": 112.6,
+      "system_cpu_percent": 65.1,
+      "process_ram_mb": 1403.875,
+      "system_ram_percent": 86.5,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T23:00:01.113881",
+      "process_cpu_percent": 124.7,
+      "system_cpu_percent": 64.5,
+      "process_ram_mb": 1428.75,
+      "system_ram_percent": 86.3,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T23:00:02.117143",
+      "process_cpu_percent": 114.7,
+      "system_cpu_percent": 64.0,
+      "process_ram_mb": 1403.875,
+      "system_ram_percent": 86.3,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T23:00:03.118040",
+      "process_cpu_percent": 123.7,
+      "system_cpu_percent": 65.7,
+      "process_ram_mb": 1439.75,
+      "system_ram_percent": 86.5,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T23:00:04.121277",
+      "process_cpu_percent": 115.9,
+      "system_cpu_percent": 64.3,
+      "process_ram_mb": 1405.28125,
+      "system_ram_percent": 86.4,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T23:00:05.122225",
+      "process_cpu_percent": 117.6,
+      "system_cpu_percent": 65.0,
+      "process_ram_mb": 1441.15625,
+      "system_ram_percent": 86.6,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T23:00:06.124900",
+      "process_cpu_percent": 120.9,
+      "system_cpu_percent": 63.7,
+      "process_ram_mb": 1405.28125,
+      "system_ram_percent": 86.4,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T23:00:07.125641",
+      "process_cpu_percent": 112.7,
+      "system_cpu_percent": 64.1,
+      "process_ram_mb": 1429.15625,
+      "system_ram_percent": 86.7,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T23:00:08.127370",
+      "process_cpu_percent": 122.9,
+      "system_cpu_percent": 65.6,
+      "process_ram_mb": 1441.15625,
+      "system_ram_percent": 86.8,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T23:00:09.129481",
+      "process_cpu_percent": 111.8,
+      "system_cpu_percent": 65.0,
+      "process_ram_mb": 1405.28125,
+      "system_ram_percent": 86.6,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T23:00:10.130542",
+      "process_cpu_percent": 126.8,
+      "system_cpu_percent": 65.4,
+      "process_ram_mb": 1441.15625,
+      "system_ram_percent": 87.0,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T23:00:11.132395",
+      "process_cpu_percent": 112.9,
+      "system_cpu_percent": 63.7,
+      "process_ram_mb": 1405.28125,
+      "system_ram_percent": 86.8,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T23:00:12.134147",
+      "process_cpu_percent": 125.8,
+      "system_cpu_percent": 64.9,
+      "process_ram_mb": 1441.15625,
+      "system_ram_percent": 87.0,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T23:00:13.135577",
+      "process_cpu_percent": 112.8,
+      "system_cpu_percent": 65.0,
+      "process_ram_mb": 1405.28125,
+      "system_ram_percent": 86.5,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T23:00:14.137007",
+      "process_cpu_percent": 121.8,
+      "system_cpu_percent": 65.3,
+      "process_ram_mb": 1441.15625,
+      "system_ram_percent": 86.6,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T23:00:15.138741",
+      "process_cpu_percent": 116.8,
+      "system_cpu_percent": 65.8,
+      "process_ram_mb": 1405.28125,
+      "system_ram_percent": 86.4,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T23:00:16.141578",
+      "process_cpu_percent": 120.8,
+      "system_cpu_percent": 65.0,
+      "process_ram_mb": 1441.15625,
+      "system_ram_percent": 86.7,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T23:00:17.148869",
+      "process_cpu_percent": 117.6,
+      "system_cpu_percent": 64.4,
+      "process_ram_mb": 1406.6875,
+      "system_ram_percent": 86.5,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T23:00:18.149642",
+      "process_cpu_percent": 119.3,
+      "system_cpu_percent": 65.9,
+      "process_ram_mb": 1442.5625,
+      "system_ram_percent": 86.9,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T23:00:19.151585",
+      "process_cpu_percent": 120.9,
+      "system_cpu_percent": 64.2,
+      "process_ram_mb": 1406.6875,
+      "system_ram_percent": 86.4,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T23:00:20.154843",
+      "process_cpu_percent": 116.5,
+      "system_cpu_percent": 65.2,
+      "process_ram_mb": 1442.5625,
+      "system_ram_percent": 86.5,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T23:00:21.162956",
+      "process_cpu_percent": 122.2,
+      "system_cpu_percent": 64.0,
+      "process_ram_mb": 1406.6875,
+      "system_ram_percent": 86.4,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T23:00:22.164611",
+      "process_cpu_percent": 116.7,
+      "system_cpu_percent": 65.0,
+      "process_ram_mb": 1442.5625,
+      "system_ram_percent": 86.4,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T23:00:23.166810",
+      "process_cpu_percent": 122.8,
+      "system_cpu_percent": 65.1,
+      "process_ram_mb": 1406.6875,
+      "system_ram_percent": 86.3,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T23:00:24.169426",
+      "process_cpu_percent": 107.7,
+      "system_cpu_percent": 64.2,
+      "process_ram_mb": 1406.6875,
+      "system_ram_percent": 86.1,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T23:00:25.170794",
+      "process_cpu_percent": 125.7,
+      "system_cpu_percent": 65.6,
+      "process_ram_mb": 1442.5625,
+      "system_ram_percent": 86.7,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T23:00:26.172995",
+      "process_cpu_percent": 114.9,
+      "system_cpu_percent": 63.7,
+      "process_ram_mb": 1406.6875,
+      "system_ram_percent": 86.5,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T23:00:27.174769",
+      "process_cpu_percent": 124.8,
+      "system_cpu_percent": 64.5,
+      "process_ram_mb": 1418.6875,
+      "system_ram_percent": 86.5,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T23:00:28.176422",
+      "process_cpu_percent": 114.8,
+      "system_cpu_percent": 64.2,
+      "process_ram_mb": 1418.6875,
+      "system_ram_percent": 86.6,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T23:00:29.177245",
+      "process_cpu_percent": 122.8,
+      "system_cpu_percent": 65.9,
+      "process_ram_mb": 1418.6875,
+      "system_ram_percent": 86.5,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T23:00:30.181357",
+      "process_cpu_percent": 116.7,
+      "system_cpu_percent": 64.7,
+      "process_ram_mb": 1420.09375,
+      "system_ram_percent": 86.4,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T23:00:31.183396",
+      "process_cpu_percent": 121.7,
+      "system_cpu_percent": 64.5,
+      "process_ram_mb": 1420.09375,
+      "system_ram_percent": 86.5,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T23:00:32.185134",
+      "process_cpu_percent": 118.8,
+      "system_cpu_percent": 63.4,
+      "process_ram_mb": 1420.09375,
+      "system_ram_percent": 86.6,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T23:00:33.186942",
+      "process_cpu_percent": 120.8,
+      "system_cpu_percent": 67.0,
+      "process_ram_mb": 1443.96875,
+      "system_ram_percent": 86.6,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T23:00:34.189943",
+      "process_cpu_percent": 120.5,
+      "system_cpu_percent": 64.5,
+      "process_ram_mb": 1408.09375,
+      "system_ram_percent": 86.6,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T23:00:35.190671",
+      "process_cpu_percent": 115.9,
+      "system_cpu_percent": 65.0,
+      "process_ram_mb": 1420.09375,
+      "system_ram_percent": 86.3,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T23:00:36.193859",
+      "process_cpu_percent": 122.8,
+      "system_cpu_percent": 64.0,
+      "process_ram_mb": 1420.09375,
+      "system_ram_percent": 86.5,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T23:00:37.196626",
+      "process_cpu_percent": 110.6,
+      "system_cpu_percent": 64.2,
+      "process_ram_mb": 1420.09375,
+      "system_ram_percent": 86.7,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T23:00:38.198513",
+      "process_cpu_percent": 122.8,
+      "system_cpu_percent": 65.5,
+      "process_ram_mb": 1443.96875,
+      "system_ram_percent": 86.7,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T23:00:39.201588",
+      "process_cpu_percent": 112.5,
+      "system_cpu_percent": 64.5,
+      "process_ram_mb": 1408.09375,
+      "system_ram_percent": 86.5,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T23:00:40.204041",
+      "process_cpu_percent": 125.8,
+      "system_cpu_percent": 64.9,
+      "process_ram_mb": 1420.09375,
+      "system_ram_percent": 86.7,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T23:00:41.206793",
+      "process_cpu_percent": 113.8,
+      "system_cpu_percent": 64.4,
+      "process_ram_mb": 1420.09375,
+      "system_ram_percent": 86.7,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T23:00:42.219058",
+      "process_cpu_percent": 124.4,
+      "system_cpu_percent": 65.3,
+      "process_ram_mb": 1420.09375,
+      "system_ram_percent": 86.8,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T23:00:43.222098",
+      "process_cpu_percent": 114.8,
+      "system_cpu_percent": 65.5,
+      "process_ram_mb": 1420.09375,
+      "system_ram_percent": 86.6,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T23:00:44.224746",
+      "process_cpu_percent": 120.6,
+      "system_cpu_percent": 65.0,
+      "process_ram_mb": 1443.96875,
+      "system_ram_percent": 86.8,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T23:00:45.226707",
+      "process_cpu_percent": 118.7,
+      "system_cpu_percent": 64.0,
+      "process_ram_mb": 1408.09375,
+      "system_ram_percent": 86.6,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T23:00:46.228696",
+      "process_cpu_percent": 120.8,
+      "system_cpu_percent": 65.7,
+      "process_ram_mb": 1443.96875,
+      "system_ram_percent": 86.8,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T23:00:47.231258",
+      "process_cpu_percent": 119.7,
+      "system_cpu_percent": 63.3,
+      "process_ram_mb": 1408.09375,
+      "system_ram_percent": 86.6,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T23:00:48.234117",
+      "process_cpu_percent": 120.6,
+      "system_cpu_percent": 67.0,
+      "process_ram_mb": 1443.96875,
+      "system_ram_percent": 86.6,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T23:00:49.235792",
+      "process_cpu_percent": 119.7,
+      "system_cpu_percent": 64.4,
+      "process_ram_mb": 1409.5,
+      "system_ram_percent": 86.4,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T23:00:50.236722",
+      "process_cpu_percent": 118.8,
+      "system_cpu_percent": 66.3,
+      "process_ram_mb": 1445.375,
+      "system_ram_percent": 86.7,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T23:00:51.239585",
+      "process_cpu_percent": 121.8,
+      "system_cpu_percent": 63.7,
+      "process_ram_mb": 1409.5,
+      "system_ram_percent": 86.3,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T23:00:52.241033",
+      "process_cpu_percent": 117.7,
+      "system_cpu_percent": 65.1,
+      "process_ram_mb": 1445.375,
+      "system_ram_percent": 86.6,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T23:00:53.244989",
+      "process_cpu_percent": 122.8,
+      "system_cpu_percent": 65.0,
+      "process_ram_mb": 1409.5,
+      "system_ram_percent": 86.3,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T23:00:54.246887",
+      "process_cpu_percent": 114.6,
+      "system_cpu_percent": 66.1,
+      "process_ram_mb": 1445.375,
+      "system_ram_percent": 86.4,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T23:00:55.248519",
+      "process_cpu_percent": 124.7,
+      "system_cpu_percent": 64.1,
+      "process_ram_mb": 1409.5,
+      "system_ram_percent": 86.2,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T23:00:56.251506",
+      "process_cpu_percent": 112.9,
+      "system_cpu_percent": 65.0,
+      "process_ram_mb": 1433.375,
+      "system_ram_percent": 86.6,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T23:00:57.252999",
+      "process_cpu_percent": 122.7,
+      "system_cpu_percent": 65.0,
+      "process_ram_mb": 1421.5,
+      "system_ram_percent": 86.3,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T23:00:58.259436",
+      "process_cpu_percent": 109.5,
+      "system_cpu_percent": 64.0,
+      "process_ram_mb": 1421.5,
+      "system_ram_percent": 86.5,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T23:00:59.261689",
+      "process_cpu_percent": 125.6,
+      "system_cpu_percent": 67.1,
+      "process_ram_mb": 1445.375,
+      "system_ram_percent": 86.5,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T23:01:00.263478",
+      "process_cpu_percent": 112.7,
+      "system_cpu_percent": 62.1,
+      "process_ram_mb": 1409.5,
+      "system_ram_percent": 86.3,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T23:01:01.266369",
+      "process_cpu_percent": 124.8,
+      "system_cpu_percent": 67.5,
+      "process_ram_mb": 1421.5,
+      "system_ram_percent": 86.9,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T23:01:02.269747",
+      "process_cpu_percent": 116.5,
+      "system_cpu_percent": 62.9,
+      "process_ram_mb": 1421.5,
+      "system_ram_percent": 86.7,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T23:01:03.270472",
+      "process_cpu_percent": 119.9,
+      "system_cpu_percent": 67.6,
+      "process_ram_mb": 1445.375,
+      "system_ram_percent": 86.8,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T23:01:04.271346",
+      "process_cpu_percent": 117.9,
+      "system_cpu_percent": 63.2,
+      "process_ram_mb": 1409.5,
+      "system_ram_percent": 86.6,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T23:01:05.275321",
+      "process_cpu_percent": 119.6,
+      "system_cpu_percent": 66.5,
+      "process_ram_mb": 1445.375,
+      "system_ram_percent": 86.7,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T23:01:06.279795",
+      "process_cpu_percent": 118.8,
+      "system_cpu_percent": 63.1,
+      "process_ram_mb": 1409.5,
+      "system_ram_percent": 86.5,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T23:01:07.280934",
+      "process_cpu_percent": 121.5,
+      "system_cpu_percent": 66.6,
+      "process_ram_mb": 1445.375,
+      "system_ram_percent": 86.8,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T23:01:08.283460",
+      "process_cpu_percent": 117.8,
+      "system_cpu_percent": 62.9,
+      "process_ram_mb": 1409.5,
+      "system_ram_percent": 86.4,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T23:01:09.293553",
+      "process_cpu_percent": 117.5,
+      "system_cpu_percent": 66.7,
+      "process_ram_mb": 1445.375,
+      "system_ram_percent": 86.9,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T23:01:10.295299",
+      "process_cpu_percent": 122.0,
+      "system_cpu_percent": 64.4,
+      "process_ram_mb": 1409.5,
+      "system_ram_percent": 86.5,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T23:01:11.296994",
+      "process_cpu_percent": 111.8,
+      "system_cpu_percent": 60.5,
+      "process_ram_mb": 1433.375,
+      "system_ram_percent": 86.5,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T23:01:12.300810",
+      "process_cpu_percent": 121.8,
+      "system_cpu_percent": 67.1,
+      "process_ram_mb": 1421.5,
+      "system_ram_percent": 86.4,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T23:01:13.301654",
+      "process_cpu_percent": 113.6,
+      "system_cpu_percent": 62.6,
+      "process_ram_mb": 1421.5,
+      "system_ram_percent": 86.4,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T23:01:14.302991",
+      "process_cpu_percent": 122.9,
+      "system_cpu_percent": 67.2,
+      "process_ram_mb": 1445.375,
+      "system_ram_percent": 86.4,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T23:01:15.305340",
+      "process_cpu_percent": 117.8,
+      "system_cpu_percent": 63.5,
+      "process_ram_mb": 1409.5,
+      "system_ram_percent": 86.0,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T23:01:16.306620",
+      "process_cpu_percent": 121.7,
+      "system_cpu_percent": 66.7,
+      "process_ram_mb": 1445.375,
+      "system_ram_percent": 86.6,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T23:01:17.308949",
+      "process_cpu_percent": 117.9,
+      "system_cpu_percent": 63.1,
+      "process_ram_mb": 1409.5,
+      "system_ram_percent": 86.3,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T23:01:18.312084",
+      "process_cpu_percent": 119.8,
+      "system_cpu_percent": 66.5,
+      "process_ram_mb": 1445.375,
+      "system_ram_percent": 86.6,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T23:01:19.313570",
+      "process_cpu_percent": 118.6,
+      "system_cpu_percent": 64.1,
+      "process_ram_mb": 1409.5,
+      "system_ram_percent": 86.2,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T23:01:20.315381",
+      "process_cpu_percent": 118.7,
+      "system_cpu_percent": 65.6,
+      "process_ram_mb": 1445.375,
+      "system_ram_percent": 86.5,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T23:01:21.327761",
+      "process_cpu_percent": 117.7,
+      "system_cpu_percent": 62.4,
+      "process_ram_mb": 1409.5,
+      "system_ram_percent": 86.2,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T23:01:22.329780",
+      "process_cpu_percent": 106.8,
+      "system_cpu_percent": 57.4,
+      "process_ram_mb": 1409.5,
+      "system_ram_percent": 86.2,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T23:01:23.331153",
+      "process_cpu_percent": 113.8,
+      "system_cpu_percent": 63.3,
+      "process_ram_mb": 1445.375,
+      "system_ram_percent": 86.5,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T23:01:24.333035",
+      "process_cpu_percent": 119.8,
+      "system_cpu_percent": 66.8,
+      "process_ram_mb": 1445.375,
+      "system_ram_percent": 86.3,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T23:01:25.333849",
+      "process_cpu_percent": 112.8,
+      "system_cpu_percent": 63.9,
+      "process_ram_mb": 1421.375,
+      "system_ram_percent": 86.3,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T23:01:26.335169",
+      "process_cpu_percent": 123.9,
+      "system_cpu_percent": 64.1,
+      "process_ram_mb": 1445.375,
+      "system_ram_percent": 86.4,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T23:01:27.337837",
+      "process_cpu_percent": 112.8,
+      "system_cpu_percent": 63.8,
+      "process_ram_mb": 1409.5,
+      "system_ram_percent": 86.4,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T23:01:28.340037",
+      "process_cpu_percent": 124.7,
+      "system_cpu_percent": 66.3,
+      "process_ram_mb": 1445.375,
+      "system_ram_percent": 86.7,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T23:01:29.342144",
+      "process_cpu_percent": 114.7,
+      "system_cpu_percent": 64.4,
+      "process_ram_mb": 1409.5,
+      "system_ram_percent": 86.4,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T23:01:30.344971",
+      "process_cpu_percent": 117.8,
+      "system_cpu_percent": 64.9,
+      "process_ram_mb": 1445.375,
+      "system_ram_percent": 86.6,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T23:01:31.346780",
+      "process_cpu_percent": 119.7,
+      "system_cpu_percent": 64.7,
+      "process_ram_mb": 1409.5,
+      "system_ram_percent": 86.4,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T23:01:32.348003",
+      "process_cpu_percent": 119.8,
+      "system_cpu_percent": 64.8,
+      "process_ram_mb": 1421.5,
+      "system_ram_percent": 86.5,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T23:01:33.350393",
+      "process_cpu_percent": 117.8,
+      "system_cpu_percent": 66.4,
+      "process_ram_mb": 1421.5,
+      "system_ram_percent": 86.3,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T23:01:34.351810",
+      "process_cpu_percent": 117.8,
+      "system_cpu_percent": 63.4,
+      "process_ram_mb": 1421.5,
+      "system_ram_percent": 86.6,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T23:01:35.353937",
+      "process_cpu_percent": 120.8,
+      "system_cpu_percent": 65.6,
+      "process_ram_mb": 1421.5,
+      "system_ram_percent": 86.4,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T23:01:36.354878",
+      "process_cpu_percent": 118.8,
+      "system_cpu_percent": 63.9,
+      "process_ram_mb": 1445.375,
+      "system_ram_percent": 86.7,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T23:01:37.356334",
+      "process_cpu_percent": 118.9,
+      "system_cpu_percent": 65.5,
+      "process_ram_mb": 1409.5,
+      "system_ram_percent": 86.5,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T23:01:38.358083",
+      "process_cpu_percent": 116.8,
+      "system_cpu_percent": 64.8,
+      "process_ram_mb": 1445.375,
+      "system_ram_percent": 86.6,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T23:01:39.359161",
+      "process_cpu_percent": 122.8,
+      "system_cpu_percent": 66.2,
+      "process_ram_mb": 1409.5,
+      "system_ram_percent": 86.4,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T23:01:40.364170",
+      "process_cpu_percent": 111.7,
+      "system_cpu_percent": 62.9,
+      "process_ram_mb": 1421.375,
+      "system_ram_percent": 86.4,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T23:01:41.365931",
+      "process_cpu_percent": 122.5,
+      "system_cpu_percent": 63.6,
+      "process_ram_mb": 1445.375,
+      "system_ram_percent": 86.7,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T23:01:42.367357",
+      "process_cpu_percent": 112.8,
+      "system_cpu_percent": 65.9,
+      "process_ram_mb": 1409.5,
+      "system_ram_percent": 86.6,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T23:01:43.372559",
+      "process_cpu_percent": 109.7,
+      "system_cpu_percent": 61.7,
+      "process_ram_mb": 1409.5,
+      "system_ram_percent": 86.4,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T23:01:44.373726",
+      "process_cpu_percent": 119.5,
+      "system_cpu_percent": 67.2,
+      "process_ram_mb": 1445.375,
+      "system_ram_percent": 86.6,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T23:01:45.377375",
+      "process_cpu_percent": 117.8,
+      "system_cpu_percent": 64.7,
+      "process_ram_mb": 1409.5,
+      "system_ram_percent": 86.6,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T23:01:46.379978",
+      "process_cpu_percent": 119.5,
+      "system_cpu_percent": 62.9,
+      "process_ram_mb": 1445.375,
+      "system_ram_percent": 86.8,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T23:01:47.382698",
+      "process_cpu_percent": 120.8,
+      "system_cpu_percent": 66.2,
+      "process_ram_mb": 1409.5,
+      "system_ram_percent": 86.6,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T23:01:48.384376",
+      "process_cpu_percent": 116.7,
+      "system_cpu_percent": 62.6,
+      "process_ram_mb": 1434.875,
+      "system_ram_percent": 86.8,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T23:01:49.386471",
+      "process_cpu_percent": 120.8,
+      "system_cpu_percent": 67.8,
+      "process_ram_mb": 1409.5,
+      "system_ram_percent": 86.6,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T23:01:50.387257",
+      "process_cpu_percent": 114.8,
+      "system_cpu_percent": 62.0,
+      "process_ram_mb": 1442.7734375,
+      "system_ram_percent": 86.4,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T23:01:51.389382",
+      "process_cpu_percent": 122.9,
+      "system_cpu_percent": 67.4,
+      "process_ram_mb": 1445.375,
+      "system_ram_percent": 86.8,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T23:01:52.390685",
+      "process_cpu_percent": 113.8,
+      "system_cpu_percent": 62.2,
+      "process_ram_mb": 1421.375,
+      "system_ram_percent": 86.5,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T23:01:53.392165",
+      "process_cpu_percent": 121.7,
+      "system_cpu_percent": 67.4,
+      "process_ram_mb": 1445.375,
+      "system_ram_percent": 87.1,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T23:01:54.392875",
+      "process_cpu_percent": 114.9,
+      "system_cpu_percent": 63.2,
+      "process_ram_mb": 1421.19140625,
+      "system_ram_percent": 86.9,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T23:01:55.394298",
+      "process_cpu_percent": 122.9,
+      "system_cpu_percent": 67.1,
+      "process_ram_mb": 1445.375,
+      "system_ram_percent": 87.1,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T23:01:56.398069",
+      "process_cpu_percent": 112.8,
+      "system_cpu_percent": 62.1,
+      "process_ram_mb": 1409.5,
+      "system_ram_percent": 86.7,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T23:01:57.400387",
+      "process_cpu_percent": 117.4,
+      "system_cpu_percent": 64.7,
+      "process_ram_mb": 1445.375,
+      "system_ram_percent": 86.9,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T23:01:58.402137",
+      "process_cpu_percent": 119.9,
+      "system_cpu_percent": 66.0,
+      "process_ram_mb": 1409.5,
+      "system_ram_percent": 86.7,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T23:01:59.403539",
+      "process_cpu_percent": 118.8,
+      "system_cpu_percent": 62.8,
+      "process_ram_mb": 1445.375,
+      "system_ram_percent": 86.9,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T23:02:00.405414",
+      "process_cpu_percent": 116.8,
+      "system_cpu_percent": 67.0,
+      "process_ram_mb": 1445.375,
+      "system_ram_percent": 87.0,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T23:02:01.408584",
+      "process_cpu_percent": 112.8,
+      "system_cpu_percent": 63.2,
+      "process_ram_mb": 1421.375,
+      "system_ram_percent": 86.6,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T23:02:02.410288",
+      "process_cpu_percent": 123.7,
+      "system_cpu_percent": 66.5,
+      "process_ram_mb": 1445.375,
+      "system_ram_percent": 87.0,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T23:02:03.411328",
+      "process_cpu_percent": 112.8,
+      "system_cpu_percent": 64.1,
+      "process_ram_mb": 1409.5,
+      "system_ram_percent": 86.8,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T23:02:04.412718",
+      "process_cpu_percent": 123.9,
+      "system_cpu_percent": 65.4,
+      "process_ram_mb": 1445.375,
+      "system_ram_percent": 87.0,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T23:02:05.414843",
+      "process_cpu_percent": 114.8,
+      "system_cpu_percent": 64.4,
+      "process_ram_mb": 1409.5,
+      "system_ram_percent": 86.7,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T23:02:06.416231",
+      "process_cpu_percent": 122.8,
+      "system_cpu_percent": 65.1,
+      "process_ram_mb": 1445.375,
+      "system_ram_percent": 86.9,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T23:02:07.419932",
+      "process_cpu_percent": 115.8,
+      "system_cpu_percent": 64.4,
+      "process_ram_mb": 1409.5,
+      "system_ram_percent": 86.4,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T23:02:08.421658",
+      "process_cpu_percent": 122.5,
+      "system_cpu_percent": 65.5,
+      "process_ram_mb": 1445.375,
+      "system_ram_percent": 86.7,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T23:02:09.423634",
+      "process_cpu_percent": 116.8,
+      "system_cpu_percent": 65.1,
+      "process_ram_mb": 1409.5,
+      "system_ram_percent": 86.6,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T23:02:10.425682",
+      "process_cpu_percent": 120.8,
+      "system_cpu_percent": 64.1,
+      "process_ram_mb": 1421.5,
+      "system_ram_percent": 86.7,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T23:02:11.429294",
+      "process_cpu_percent": 115.6,
+      "system_cpu_percent": 64.8,
+      "process_ram_mb": 1421.5,
+      "system_ram_percent": 86.8,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T23:02:12.430136",
+      "process_cpu_percent": 117.7,
+      "system_cpu_percent": 62.8,
+      "process_ram_mb": 1445.375,
+      "system_ram_percent": 86.9,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T23:02:13.434898",
+      "process_cpu_percent": 120.7,
+      "system_cpu_percent": 66.9,
+      "process_ram_mb": 1409.5,
+      "system_ram_percent": 86.6,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T23:02:14.439306",
+      "process_cpu_percent": 114.6,
+      "system_cpu_percent": 62.1,
+      "process_ram_mb": 1433.375,
+      "system_ram_percent": 86.5,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T23:02:15.442443",
+      "process_cpu_percent": 120.4,
+      "system_cpu_percent": 67.0,
+      "process_ram_mb": 1421.5,
+      "system_ram_percent": 86.6,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T23:02:16.445905",
+      "process_cpu_percent": 113.5,
+      "system_cpu_percent": 63.3,
+      "process_ram_mb": 1421.5,
+      "system_ram_percent": 86.5,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T23:02:17.446916",
+      "process_cpu_percent": 116.8,
+      "system_cpu_percent": 64.5,
+      "process_ram_mb": 1445.375,
+      "system_ram_percent": 86.5,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T23:02:18.448598",
+      "process_cpu_percent": 121.8,
+      "system_cpu_percent": 65.2,
+      "process_ram_mb": 1445.375,
+      "system_ram_percent": 86.8,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T23:02:19.451316",
+      "process_cpu_percent": 110.8,
+      "system_cpu_percent": 65.0,
+      "process_ram_mb": 1409.5,
+      "system_ram_percent": 86.5,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T23:02:20.452502",
+      "process_cpu_percent": 126.7,
+      "system_cpu_percent": 65.1,
+      "process_ram_mb": 1445.375,
+      "system_ram_percent": 86.9,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T23:02:21.455238",
+      "process_cpu_percent": 112.9,
+      "system_cpu_percent": 65.3,
+      "process_ram_mb": 1409.5,
+      "system_ram_percent": 86.9,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T23:02:22.456499",
+      "process_cpu_percent": 126.7,
+      "system_cpu_percent": 63.8,
+      "process_ram_mb": 1445.375,
+      "system_ram_percent": 86.7,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T23:02:23.457698",
+      "process_cpu_percent": 112.9,
+      "system_cpu_percent": 65.5,
+      "process_ram_mb": 1409.5,
+      "system_ram_percent": 86.5,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T23:02:24.460052",
+      "process_cpu_percent": 122.8,
+      "system_cpu_percent": 65.1,
+      "process_ram_mb": 1445.375,
+      "system_ram_percent": 86.5,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T23:02:25.463337",
+      "process_cpu_percent": 115.6,
+      "system_cpu_percent": 65.4,
+      "process_ram_mb": 1409.5,
+      "system_ram_percent": 86.6,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T23:02:26.464952",
+      "process_cpu_percent": 118.8,
+      "system_cpu_percent": 63.2,
+      "process_ram_mb": 1445.375,
+      "system_ram_percent": 86.8,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T23:02:27.466092",
+      "process_cpu_percent": 119.7,
+      "system_cpu_percent": 65.1,
+      "process_ram_mb": 1409.50390625,
+      "system_ram_percent": 86.7,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T23:02:28.466904",
+      "process_cpu_percent": 118.9,
+      "system_cpu_percent": 65.1,
+      "process_ram_mb": 1421.50390625,
+      "system_ram_percent": 86.5,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T23:02:29.468700",
+      "process_cpu_percent": 119.9,
+      "system_cpu_percent": 65.2,
+      "process_ram_mb": 1421.50390625,
+      "system_ram_percent": 86.5,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T23:02:30.469621",
+      "process_cpu_percent": 117.8,
+      "system_cpu_percent": 65.5,
+      "process_ram_mb": 1445.37890625,
+      "system_ram_percent": 86.9,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T23:02:31.473554",
+      "process_cpu_percent": 122.8,
+      "system_cpu_percent": 64.5,
+      "process_ram_mb": 1409.50390625,
+      "system_ram_percent": 86.6,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T23:02:32.477126",
+      "process_cpu_percent": 117.3,
+      "system_cpu_percent": 65.4,
+      "process_ram_mb": 1421.50390625,
+      "system_ram_percent": 86.5,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T23:02:33.480224",
+      "process_cpu_percent": 122.7,
+      "system_cpu_percent": 65.5,
+      "process_ram_mb": 1421.50390625,
+      "system_ram_percent": 86.7,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T23:02:34.481588",
+      "process_cpu_percent": 114.8,
+      "system_cpu_percent": 65.3,
+      "process_ram_mb": 1445.37890625,
+      "system_ram_percent": 86.5,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T23:02:35.483984",
+      "process_cpu_percent": 124.8,
+      "system_cpu_percent": 64.1,
+      "process_ram_mb": 1409.50390625,
+      "system_ram_percent": 86.4,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T23:02:36.485173",
+      "process_cpu_percent": 111.8,
+      "system_cpu_percent": 64.3,
+      "process_ram_mb": 1421.37890625,
+      "system_ram_percent": 86.4,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T23:02:37.487137",
+      "process_cpu_percent": 126.8,
+      "system_cpu_percent": 66.1,
+      "process_ram_mb": 1434.37890625,
+      "system_ram_percent": 86.6,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T23:02:38.489704",
+      "process_cpu_percent": 110.8,
+      "system_cpu_percent": 63.9,
+      "process_ram_mb": 1409.50390625,
+      "system_ram_percent": 86.5,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T23:02:39.491654",
+      "process_cpu_percent": 126.7,
+      "system_cpu_percent": 65.8,
+      "process_ram_mb": 1445.37890625,
+      "system_ram_percent": 86.7,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T23:02:40.492638",
+      "process_cpu_percent": 108.8,
+      "system_cpu_percent": 62.6,
+      "process_ram_mb": 1409.50390625,
+      "system_ram_percent": 86.8,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T23:02:41.493753",
+      "process_cpu_percent": 120.9,
+      "system_cpu_percent": 64.1,
+      "process_ram_mb": 1445.37890625,
+      "system_ram_percent": 86.7,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T23:02:42.496150",
+      "process_cpu_percent": 118.8,
+      "system_cpu_percent": 64.9,
+      "process_ram_mb": 1409.50390625,
+      "system_ram_percent": 86.9,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T23:02:43.497006",
+      "process_cpu_percent": 117.8,
+      "system_cpu_percent": 65.5,
+      "process_ram_mb": 1421.50390625,
+      "system_ram_percent": 86.4,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T23:02:44.497877",
+      "process_cpu_percent": 121.9,
+      "system_cpu_percent": 62.7,
+      "process_ram_mb": 1421.50390625,
+      "system_ram_percent": 86.6,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T23:02:45.500600",
+      "process_cpu_percent": 107.8,
+      "system_cpu_percent": 64.2,
+      "process_ram_mb": 1421.50390625,
+      "system_ram_percent": 86.6,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T23:02:46.503227",
+      "process_cpu_percent": 124.6,
+      "system_cpu_percent": 62.5,
+      "process_ram_mb": 1421.50390625,
+      "system_ram_percent": 86.4,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T23:02:47.504478",
+      "process_cpu_percent": 108.9,
+      "system_cpu_percent": 65.3,
+      "process_ram_mb": 1421.50390625,
+      "system_ram_percent": 86.7,
+      "temperature_c": -1.0
+    },
+    {
+      "timestamp": "2026-08-29T23:02:48.508720",
+      "process_cpu_percent": 100.5,
+      "system_cpu_percent": 62.7,
+      "process_ram_mb": 1421.56640625,
+      "system_ram_percent": 86.4,
+      "temperature_c": -1.0
+    }
+  ]
+}

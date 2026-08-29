@@ -1,0 +1,49 @@
+{
+  "experiment_id": "hybrid_run_03",
+  "timestamp": "2026-08-29T21:55:58.762249",
+  "phase": "train",
+  "house_id": 1,
+  "dataset_path": "/home/alp/federated-edge/federated_energy_prediction/data/CLEAN_House1.csv",
+  "device": {
+    "hostname": "raspberrypi",
+    "temperature_supported": true
+  },
+  "configuration": {
+    "local_epochs": 1,
+    "batch_size": 256,
+    "learning_rate": 0.001,
+    "model_parameters": 154881
+  },
+  "dataset": {
+    "training_sequences": 42868,
+    "validation_sequences": 9186,
+    "test_sequences": 9187,
+    "features": 15
+  },
+  "performance": {
+    "preprocessing_time_sec": 34.53054035999958,
+    "training_time_sec": 838.5253821549995,
+    "ram_before_mb": 1068.25,
+    "ram_after_mb": 1396.30078125,
+    "temperature_before_c": 48.199,
+    "temperature_after_c": 57.939,
+    "model_payload_mb": 0.5908241271972656,
+    "samples": 836,
+    "avg_process_cpu_percent": 122.90346889952151,
+    "peak_process_cpu_percent": 136.2,
+    "avg_system_cpu_percent": 34.030502392344495,
+    "peak_system_cpu_percent": 100.0,
+    "avg_process_ram_mb": 1643.189055958433,
+    "peak_process_ram_mb": 1668.8125,
+    "avg_temperature_c": 55.75682057416269,
+    "max_temperature_c": 59.887,
+    "network_bytes_sent": 170122685,
+    "network_bytes_received": 2654132,
+    "network_mb_sent": 162.2416353225708,
+    "network_mb_received": 2.531177520751953
+  },
+  "training_metrics": {
+    "loss": 0.001992138335481286,
+    "mae": 0.027965912595391273
+  }
+}

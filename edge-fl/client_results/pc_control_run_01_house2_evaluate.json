@@ -1,0 +1,19 @@
+{
+  "experiment_id": "pc_control_run_01",
+  "timestamp": "2026-08-29T22:38:50.812142",
+  "phase": "evaluate",
+  "house_id": 2,
+  "dataset_path": "/home/alperen/federated_energy_prediction/data/CLEAN_House2.csv",
+  "evaluation_sequences": 8876,
+  "performance": {
+    "preprocessing_time_sec": 10.45526477599924,
+    "evaluation_time_sec": 21.73616098599814,
+    "temperature_c": -1.0
+  },
+  "metrics": {
+    "mse": 0.006334012868637419,
+    "mae": 0.052035775186227796,
+    "rmse": 0.07958651185117625,
+    "r2": 0.1314281889821648
+  }
+}

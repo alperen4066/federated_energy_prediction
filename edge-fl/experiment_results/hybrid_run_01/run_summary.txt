@@ -1,0 +1,19 @@
+Experiment: Hybrid Raspberry Pi + WSL Federated Learning
+Clients: 2
+Client 1: Raspberry Pi 4 - REFIT House 1
+Client 2: WSL laptop - REFIT House 2
+Federated rounds: 1
+Local epochs: 1
+Batch size: 256
+Model parameters: 154881
+Input shape: 96 x 15
+Forecast horizon: 4
+Strategy: FedAvg
+Flower version: 1.35.0
+Training results received: 2
+Training failures: 0
+Evaluation results received: 2
+Evaluation failures: 0
+Total strategy execution time: 1022.17 seconds
+Aggregated validation loss: 0.004295274221246859
+Aggregated validation MAE: 0.03866942928364151

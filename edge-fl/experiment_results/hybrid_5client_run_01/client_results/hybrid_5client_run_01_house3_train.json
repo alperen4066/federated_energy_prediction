@@ -1,0 +1,49 @@
+{
+  "experiment_id": "hybrid_5client_run_01",
+  "timestamp": "2026-08-29T23:02:48.582406",
+  "phase": "train",
+  "house_id": 3,
+  "dataset_path": "/home/alperen/federated_energy_prediction/data/CLEAN_House3.csv",
+  "device": {
+    "hostname": "DESKTOP-IJLV7MD",
+    "temperature_supported": false
+  },
+  "configuration": {
+    "local_epochs": 1,
+    "batch_size": 256,
+    "learning_rate": 0.001,
+    "model_parameters": 154881
+  },
+  "dataset": {
+    "training_sequences": 41235,
+    "validation_sequences": 8836,
+    "test_sequences": 8837,
+    "features": 15
+  },
+  "performance": {
+    "preprocessing_time_sec": 29.260931462998997,
+    "training_time_sec": 356.11049412899956,
+    "ram_before_mb": 764.99609375,
+    "ram_after_mb": 1195.28515625,
+    "temperature_before_c": -1.0,
+    "temperature_after_c": -1.0,
+    "model_payload_mb": 0.5908241271972656,
+    "samples": 356,
+    "avg_process_cpu_percent": 118.10393258426966,
+    "peak_process_cpu_percent": 128.8,
+    "avg_system_cpu_percent": 64.89297752808989,
+    "peak_system_cpu_percent": 100.0,
+    "avg_process_ram_mb": 1412.3745281776685,
+    "peak_process_ram_mb": 1445.37890625,
+    "avg_temperature_c": -1.0,
+    "max_temperature_c": -1.0,
+    "network_bytes_sent": 4624438,
+    "network_bytes_received": 4634419,
+    "network_mb_sent": 4.410207748413086,
+    "network_mb_received": 4.419726371765137
+  },
+  "training_metrics": {
+    "loss": 0.0009870673529803753,
+    "mae": 0.01898820698261261
+  }
+}

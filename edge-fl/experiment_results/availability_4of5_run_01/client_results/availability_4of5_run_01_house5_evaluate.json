@@ -1,0 +1,21 @@
+{
+  "experiment_id": "availability_4of5_run_01",
+  "timestamp": "2026-08-29T23:29:19.928397",
+  "phase": "evaluate",
+  "house_id": 5,
+  "dataset_path": "/home/alperen/federated_energy_prediction/data/CLEAN_House5.csv",
+  "evaluation_sequences": 9321,
+  "performance": {
+    "preprocessing_time_sec": 20.813913919999322,
+    "evaluation_time_sec": 36.77930546100106,
+    "temperature_c": -1.0
+  },
+  "metrics": {
+    "mse": 0.004639552494600653,
+    "mae": 0.034989744100140975,
+    "rmse": 0.06811426058176549,
+    "r2": 0.2191244082049657
+  },
+  "original_experiment_id": "hybrid_5client_run_01",
+  "metadata_note": "Generated during availability_4of5_run_01. The WSL SuperNode still used the previous experiment-id label hybrid_5client_run_01. Only archival metadata was corrected; numeric measurements were not changed."
+}

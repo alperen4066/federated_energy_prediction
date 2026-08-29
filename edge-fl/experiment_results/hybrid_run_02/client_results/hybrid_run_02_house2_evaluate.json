@@ -1,0 +1,19 @@
+{
+  "experiment_id": "hybrid_run_02",
+  "timestamp": "2026-08-29T21:19:00.832884",
+  "phase": "evaluate",
+  "house_id": 2,
+  "dataset_path": "/home/alperen/federated_energy_prediction/data/CLEAN_House2.csv",
+  "evaluation_sequences": 8876,
+  "performance": {
+    "preprocessing_time_sec": 12.429534955001145,
+    "evaluation_time_sec": 20.246593568997923,
+    "temperature_c": -1.0
+  },
+  "metrics": {
+    "mse": 0.006388815836631062,
+    "mae": 0.050869218778585905,
+    "rmse": 0.07993006841377694,
+    "r2": 0.12391315638804401
+  }
+}

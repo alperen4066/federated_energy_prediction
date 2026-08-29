@@ -1,0 +1,19 @@
+{
+  "experiment_id": "hybrid_run_03",
+  "timestamp": "2026-08-29T21:58:09.346561",
+  "phase": "evaluate",
+  "house_id": 1,
+  "dataset_path": "/home/alp/federated-edge/federated_energy_prediction/data/CLEAN_House1.csv",
+  "evaluation_sequences": 9186,
+  "performance": {
+    "preprocessing_time_sec": 34.4642141430013,
+    "evaluation_time_sec": 78.76329963099852,
+    "temperature_c": 56.965
+  },
+  "metrics": {
+    "mse": 0.00206552820429752,
+    "mae": 0.024710807304293234,
+    "rmse": 0.04544808251507999,
+    "r2": 0.20930197295537523
+  }
+}

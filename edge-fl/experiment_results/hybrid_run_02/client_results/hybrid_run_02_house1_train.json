@@ -1,0 +1,36 @@
+{
+  "experiment_id": "hybrid_run_02",
+  "timestamp": "2026-08-29T21:18:19.280868",
+  "phase": "train",
+  "house_id": 1,
+  "dataset_path": "/home/alp/federated-edge/federated_energy_prediction/data/CLEAN_House1.csv",
+  "device": {
+    "hostname": "raspberrypi",
+    "temperature_supported": true
+  },
+  "configuration": {
+    "local_epochs": 1,
+    "batch_size": 256,
+    "learning_rate": 0.001,
+    "model_parameters": 154881
+  },
+  "dataset": {
+    "training_sequences": 42868,
+    "validation_sequences": 9186,
+    "test_sequences": 9187,
+    "features": 15
+  },
+  "performance": {
+    "preprocessing_time_sec": 34.177308500002255,
+    "training_time_sec": 841.4951905790003,
+    "ram_before_mb": 1065.6015625,
+    "ram_after_mb": 1385.8671875,
+    "temperature_before_c": 47.225,
+    "temperature_after_c": 56.478,
+    "model_payload_mb": 0.5908241271972656
+  },
+  "training_metrics": {
+    "loss": 0.0018461138242855668,
+    "mae": 0.02661013975739479
+  }
+}

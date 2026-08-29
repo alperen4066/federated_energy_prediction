@@ -1,0 +1,40 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "edge-energy-fl"
+version = "0.1.0"
+description = "Raspberry Pi edge validation for federated household energy forecasting"
+license = "Apache-2.0"
+requires-python = ">=3.11,<3.14"
+dependencies = [
+    "flwr==1.35.0",
+    "tensorflow==2.21.0",
+    "numpy",
+    "pandas",
+    "scikit-learn",
+    "psutil",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["edge_energy"]
+
+[tool.flwr.app]
+publisher = "local"
+display-name = "Edge Energy FL"
+
+[tool.flwr.app.components]
+serverapp = "edge_energy.server_app:app"
+clientapp = "edge_energy.client_app:app"
+
+[tool.flwr.app.config]
+num-server-rounds = 1
+local-epochs = 1
+batch-size = 256
+learning-rate = 0.001
+fraction-train = 1.0
+fraction-evaluate = 1.0
+min-train-nodes = 2
+min-evaluate-nodes = 2
+min-available-nodes = 2

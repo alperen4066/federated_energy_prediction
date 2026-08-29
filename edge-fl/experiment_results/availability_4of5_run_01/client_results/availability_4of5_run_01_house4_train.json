@@ -1,0 +1,51 @@
+{
+  "experiment_id": "availability_4of5_run_01",
+  "timestamp": "2026-08-29T23:28:01.254618",
+  "phase": "train",
+  "house_id": 4,
+  "dataset_path": "/home/alperen/federated_energy_prediction/data/CLEAN_House4.csv",
+  "device": {
+    "hostname": "DESKTOP-IJLV7MD",
+    "temperature_supported": false
+  },
+  "configuration": {
+    "local_epochs": 1,
+    "batch_size": 256,
+    "learning_rate": 0.001,
+    "model_parameters": 154881
+  },
+  "dataset": {
+    "training_sequences": 42427,
+    "validation_sequences": 9091,
+    "test_sequences": 9093,
+    "features": 15
+  },
+  "performance": {
+    "preprocessing_time_sec": 29.764595064996684,
+    "training_time_sec": 373.8943055060008,
+    "ram_before_mb": 932.87890625,
+    "ram_after_mb": 1339.5703125,
+    "temperature_before_c": -1.0,
+    "temperature_after_c": -1.0,
+    "model_payload_mb": 0.5908241271972656,
+    "samples": 373,
+    "avg_process_cpu_percent": 117.99839142091152,
+    "peak_process_cpu_percent": 129.7,
+    "avg_system_cpu_percent": 64.54155495978553,
+    "peak_system_cpu_percent": 73.3,
+    "avg_process_ram_mb": 1579.1017928954423,
+    "peak_process_ram_mb": 1620.4453125,
+    "avg_temperature_c": -1.0,
+    "max_temperature_c": -1.0,
+    "network_bytes_sent": 8553955,
+    "network_bytes_received": 8558680,
+    "network_mb_sent": 8.157687187194824,
+    "network_mb_received": 8.162193298339844
+  },
+  "training_metrics": {
+    "loss": 0.0021874578669667244,
+    "mae": 0.027762677520513535
+  },
+  "original_experiment_id": "hybrid_5client_run_01",
+  "metadata_note": "Generated during availability_4of5_run_01. The WSL SuperNode still used the previous experiment-id label hybrid_5client_run_01. Only archival metadata was corrected; numeric measurements were not changed."
+}

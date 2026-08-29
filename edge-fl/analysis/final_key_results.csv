@@ -1,0 +1,8 @@
+result,value,unit,source
+Original highest R2,0.6524538397789001,R2,exp2_rounds_C10_R10_non_iid
+Pi mean local training time,13.958424962922235,minutes,hybrid_run_02-04
+Pi local slowdown vs PC,3.212608652418149,x,matched House 1 control
+Hybrid round slowdown vs PC,3.1349523516753766,x,2-client matched control
+Pi maximum temperature,59.887,C,edge telemetry
+5-client hybrid R2,0.203494188750718,R2,hybrid_5client_run_01
+4-of-5 availability R2,0.1606549353671537,R2,availability_4of5_run_01

@@ -24,9 +24,7 @@ env/
 # OS files
 .DS_Store
 Thumbs.db
-#data
-.data/
-data/
+
 # Logs and temp
 *.log
 logs/
